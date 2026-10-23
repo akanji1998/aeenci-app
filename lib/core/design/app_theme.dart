@@ -194,7 +194,8 @@ abstract final class AppTheme {
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           selectedBackgroundColor: c.greenSoft,
-          selectedForegroundColor: c.green,
+          // Encre plutôt que vert sur vert pâle : contraste 4,5:1.
+          selectedForegroundColor: c.ink,
           foregroundColor: c.ink,
           side: BorderSide(color: c.line, width: 1.5),
           shape: pill,
@@ -238,8 +239,10 @@ abstract final class AppTheme {
         labelStyle: AppTypography.small
             .toTextStyle(color: c.ink)
             .copyWith(fontWeight: FontWeight.w600),
+        // Texte en encre : le vert sur fond vert pâle n'atteint pas 4,5:1 à
+        // cette taille (paire de tokens signalée). La coche reste verte.
         secondaryLabelStyle: AppTypography.small
-            .toTextStyle(color: c.green)
+            .toTextStyle(color: c.ink)
             .copyWith(fontWeight: FontWeight.w700),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space2),
       ),

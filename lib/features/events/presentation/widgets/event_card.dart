@@ -75,20 +75,22 @@ class EventCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
-            onTap: () => context.go(AppRoutes.eventDetail(event.slug)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ExcludeSemantics(child: EventBand(event: event)),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.space4,
-                    AppSpacing.space3,
-                    AppSpacing.space4,
-                    0,
-                  ),
-                  child: MergeSemantics(
+          // Titre et date fusionnés dans le nœud qu'on touche : un lecteur
+          // d'écran annonce l'événement, pas un « bouton » sans nom.
+          MergeSemantics(
+            child: InkWell(
+              onTap: () => context.go(AppRoutes.eventDetail(event.slug)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ExcludeSemantics(child: EventBand(event: event)),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.space4,
+                      AppSpacing.space3,
+                      AppSpacing.space4,
+                      0,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -101,8 +103,8 @@ class EventCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           Padding(
