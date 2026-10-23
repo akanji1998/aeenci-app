@@ -277,7 +277,8 @@ extension MockPersonaContent on MockPersona {
       Duration ago, {
       bool read = true,
     }) => {
-      'id': id,
+      // Identifiants opaques, comme les UUID du backend.
+      'id': '00000000-0000-4000-8000-${id.toString().padLeft(12, '0')}',
       'category': category,
       'title': title,
       'body': 'Texte de test.',

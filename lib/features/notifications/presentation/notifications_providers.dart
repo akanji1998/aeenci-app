@@ -154,7 +154,7 @@ class NotificationsController
   static bool _everything(AppNotification n) => true;
 
   /// Notification ouverte depuis le centre.
-  Future<void> markRead(int id) => _markRead((n) => n.id == id);
+  Future<void> markRead(String id) => _markRead((n) => n.id == id);
 
   /// « Tout marquer lu » (`all` = `1`, y compris les pages non chargées).
   Future<void> markAllRead() => _markRead(_everything);

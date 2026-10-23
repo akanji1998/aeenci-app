@@ -37,9 +37,26 @@ class ApiContributionsRepository implements ContributionsRepository {
   Future<List<Contribution>> fetchContributions() =>
       _api.getList('/me/contributions', Contribution.fromJson);
 
+  /// Le contrat ne pagine pas `/me/payments` (le backend renvoie la liste
+  /// entière) : sans `meta`, la réponse est une page unique.
   @override
-  Future<Paginated<Payment>> fetchPayments({int page = 1}) =>
-      _api.getPage('/me/payments', Payment.fromJson, page: page);
+  Future<Paginated<Payment>> fetchPayments({int page = 1}) async {
+    final body = await _api.send('GET', '/me/payments', query: {'page': page});
+    if (body is! Map<String, Object?>) throw const UnknownApiException();
+    if (body['meta'] is Map) return Paginated.fromJson(body, Payment.fromJson);
+    final data = body['data'];
+    if (data is! List<Object?>) throw const UnknownApiException();
+    return Paginated(
+      items: [
+        for (final item in data)
+          Payment.fromJson(item! as Map<String, dynamic>),
+      ],
+      currentPage: 1,
+      lastPage: 1,
+      perPage: data.length,
+      total: data.length,
+    );
+  }
 
   @override
   Future<List<int>> downloadReceipt(int paymentId) =>

@@ -11,7 +11,8 @@ abstract class AppNotification with _$AppNotification {
   const AppNotification._();
 
   const factory AppNotification({
-    required int id,
+    /// Identifiant opaque (UUID côté backend).
+    required String id,
     @JsonKey(unknownEnumValue: NotificationCategory.unknown)
     required NotificationCategory category,
     required String title,

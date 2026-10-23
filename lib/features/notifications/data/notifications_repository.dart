@@ -20,7 +20,7 @@ abstract interface class NotificationsRepository {
   Future<Paginated<AppNotification>> fetchPage({int page = 1});
 
   /// `POST /me/notifications/read` : `ids[]`, ou `all` = `1` ; 204.
-  Future<void> markRead({List<int> ids = const [], bool all = false});
+  Future<void> markRead({List<String> ids = const [], bool all = false});
 
   /// `GET /me/notification-preferences`.
   Future<List<NotificationPreference>> fetchPreferences();
@@ -42,7 +42,7 @@ class ApiNotificationsRepository implements NotificationsRepository {
       _api.getPage('/me/notifications', AppNotification.fromJson, page: page);
 
   @override
-  Future<void> markRead({List<int> ids = const [], bool all = false}) =>
+  Future<void> markRead({List<String> ids = const [], bool all = false}) =>
       _api.send(
         'POST',
         '/me/notifications/read',
@@ -102,7 +102,7 @@ class MockNotificationsRepository implements NotificationsRepository {
   }
 
   @override
-  Future<void> markRead({List<int> ids = const [], bool all = false}) async {
+  Future<void> markRead({List<String> ids = const [], bool all = false}) async {
     await _runtime.simulate();
     final now = DateTime.now().toUtc().toIso8601String();
     for (final n in _store.notifications(await currentMockPersona(_tokens))) {

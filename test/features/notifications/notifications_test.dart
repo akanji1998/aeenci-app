@@ -64,8 +64,10 @@ class _MarkReadFails implements NotificationsRepository {
   Future<Paginated<AppNotification>> fetchPage({int page = 1}) =>
       _inner.fetchPage(page: page);
   @override
-  Future<void> markRead({List<int> ids = const [], bool all = false}) async =>
-      throw const NetworkException();
+  Future<void> markRead({
+    List<String> ids = const [],
+    bool all = false,
+  }) async => throw const NetworkException();
   @override
   Future<List<NotificationPreference>> fetchPreferences() =>
       _inner.fetchPreferences();
