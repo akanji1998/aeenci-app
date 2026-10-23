@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saveur dev seulement : l'API locale est en HTTP (10.0.2.2:8000 sur
+     l'émulateur, IP du poste sur un téléphone). La saveur prod reste en
+     HTTPS uniquement. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:usesCleartextTraffic="true"
+        tools:replace="android:usesCleartextTraffic" />
+</manifest>

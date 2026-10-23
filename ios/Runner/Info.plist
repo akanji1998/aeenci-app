@@ -55,7 +55,14 @@
 				</array>
 			</dict>
 		</dict>
-		<key>FlutterDeepLinkingEnabled</key>
+		<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- API locale en HTTP pendant le développement (localhost, IP du
+		     poste). Les adresses publiques restent en HTTPS. -->
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
