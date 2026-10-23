@@ -30,11 +30,14 @@ class UpdateRequiredScreen extends ConsumerWidget {
       title: l10n.updateRequiredTitle,
       message: l10n.updateRequiredMessage,
       supportEmail: config?.supportEmail,
-      action: AppButton(
-        label: l10n.updateRequiredAction,
-        expand: true,
-        onPressed: storeUrl == null ? null : () => openExternal(storeUrl),
-      ),
+      // Pas encore d'adresse du store : pas de bouton qui ne mène nulle part.
+      action: storeUrl == null
+          ? null
+          : AppButton(
+              label: l10n.updateRequiredAction,
+              expand: true,
+              onPressed: () => openExternal(storeUrl),
+            ),
     );
   }
 }
@@ -67,14 +70,14 @@ class _GateLayout extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.message,
-    required this.action,
+    this.action,
     this.supportEmail,
   });
 
   final IconData icon;
   final String title;
   final String message;
-  final Widget action;
+  final Widget? action;
   final String? supportEmail;
 
   @override
@@ -127,8 +130,10 @@ class _GateLayout extends StatelessWidget {
               textAlign: TextAlign.center,
               style: context.textTheme.bodyMedium?.copyWith(color: c.inkMuted),
             ),
-            const SizedBox(height: AppSpacing.space8),
-            action,
+            if (action != null) ...[
+              const SizedBox(height: AppSpacing.space8),
+              action!,
+            ],
             if (supportEmail != null) ...[
               const SizedBox(height: AppSpacing.space6),
               Text(

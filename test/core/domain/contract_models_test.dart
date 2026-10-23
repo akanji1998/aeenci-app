@@ -195,6 +195,16 @@ void main() {
     expect(config.cardPublicKey, isNotEmpty);
   });
 
+  test('configuration avant publication : adresses des stores absentes', () {
+    // Réponse réelle du backend local (lot 10).
+    final config = AppConfig.fromJson({
+      ...fixtureData('app_config'),
+      'store_urls': {'android': null, 'ios': null},
+    });
+    expect(config.storeUrls.android, isNull);
+    expect(config.storeUrls.ios, isNull);
+  });
+
   test('carte de membre : qr_payload gardé tel quel', () {
     final card = MemberCard.fromJson(fixtureData('card'));
     expect(card.qrPayload, 'AEENCI1.eyJtaWQiOjEwfQ.c2lnbmF0dXJlLWRlLXRlc3Q');

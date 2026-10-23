@@ -25,8 +25,8 @@ abstract class AppConfig with _$AppConfig {
 
 @freezed
 abstract class StoreUrls with _$StoreUrls {
-  const factory StoreUrls({required String android, required String ios}) =
-      _StoreUrls;
+  /// Absentes tant que l'application n'est pas publiée sur le store.
+  const factory StoreUrls({String? android, String? ios}) = _StoreUrls;
 
   factory StoreUrls.fromJson(Map<String, dynamic> json) =>
       _$StoreUrlsFromJson(json);
