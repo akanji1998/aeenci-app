@@ -44,6 +44,11 @@ abstract class Payment with _$Payment {
     required int amount,
     @JsonKey(unknownEnumValue: PaymentMethod.unknown)
     required PaymentMethod method,
+
+    /// Contrat 3.1 : faux pour un paiement repris d'avant la plateforme,
+    /// dont le reçu est sur papier (pas de PDF à télécharger). Vrai si le
+    /// champ manque (backend antérieur à la 3.1, où tout paiement a un reçu).
+    @Default(true) bool hasReceipt,
   }) = _Payment;
 
   factory Payment.fromJson(Map<String, dynamic> json) =>

@@ -116,6 +116,41 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('paiement sans reçu PDF : pas d\'ouverture du reçu', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpAeenci(tester, token: MockPersona.member.token);
+    await openContributions(tester);
+    await scrollTo(tester, find.text('Voir les paiements précédents'));
+    await tester.tap(find.text('Voir les paiements précédents'));
+    await tester.pumpAndSettle();
+
+    // Droit d'adhésion repris d'avant la plateforme (has_receipt faux).
+    await scrollTo(tester, find.text('Reçu sur papier'));
+    final row = tester.widget<Semantics>(
+      find.ancestor(
+        of: find.text('Reçu sur papier'),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Semantics &&
+              (w.properties.label?.endsWith(', reçu sur papier') ?? false),
+        ),
+      ),
+    );
+    expect(row.properties.label, startsWith('Droit d\'adhésion, '));
+    // Pas un bouton : rien à ouvrir.
+    expect(row.properties.button, isNot(isTrue));
+    await tester.tap(find.text('Reçu sur papier'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Ouvrir le PDF'), findsNothing);
+
+    // Les paiements avec reçu s'ouvrent toujours.
+    await openReceipt(tester, 'Cotisation $year');
+    expect(find.text('Ouvrir le PDF'), findsOneWidget);
+    semantics.dispose();
+  });
+
   testWidgets('copier un numéro Mobile Money', (tester) async {
     final device = FakeDeviceServices();
     await pumpAeenci(

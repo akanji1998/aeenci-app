@@ -590,52 +590,72 @@ class _PaymentRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
     final label = paymentLabel(l10n, payment);
+    final hasReceipt = payment.hasReceipt;
+    final row = Container(
+      constraints: const BoxConstraints(minHeight: 64),
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSpacing.space3,
+        horizontal: AppSpacing.space1,
+      ),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: c.line)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.space2),
+            decoration: BoxDecoration(
+              color: hasReceipt ? c.greenSoft : c.line,
+              borderRadius: BorderRadius.circular(AppRadius.sm),
+            ),
+            child: Icon(
+              LucideIcons.receipt,
+              color: hasReceipt ? c.green : c.inkMuted,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.space3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: context.textTheme.titleMedium),
+                Text(
+                  '${l10n.dateShort(payment.paidOn)} · ${payment.method.label(l10n)}',
+                  style: context.textTheme.bodySmall,
+                ),
+                if (!hasReceipt)
+                  Text(
+                    l10n.paymentPaperReceipt,
+                    style: context.textTheme.bodySmall,
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.space2),
+          Text(
+            l10n.amountShort(payment.amount),
+            style: context.textTheme.titleMedium,
+          ),
+        ],
+      ),
+    );
+    // Sans reçu PDF (`has_receipt` faux, contrat 3.1) : la ligne ne s'ouvre
+    // pas, rien à télécharger.
+    if (!hasReceipt) {
+      return Semantics(
+        label: l10n.paymentNoReceiptLabel(label, payment.amount),
+        excludeSemantics: true,
+        child: row,
+      );
+    }
     return Semantics(
       button: true,
       label: l10n.paymentReceiptLabel(label, payment.amount),
       excludeSemantics: true,
       child: InkWell(
         onTap: () => showReceiptSheet(context, payment: payment, label: label),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 64),
-          padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.space3,
-            horizontal: AppSpacing.space1,
-          ),
-          decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: c.line)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.space2),
-                decoration: BoxDecoration(
-                  color: c.greenSoft,
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
-                ),
-                child: Icon(LucideIcons.receipt, color: c.green, size: 20),
-              ),
-              const SizedBox(width: AppSpacing.space3),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label, style: context.textTheme.titleMedium),
-                    Text(
-                      '${l10n.dateShort(payment.paidOn)} · ${payment.method.label(l10n)}',
-                      style: context.textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpacing.space2),
-              Text(
-                l10n.amountShort(payment.amount),
-                style: context.textTheme.titleMedium,
-              ),
-            ],
-          ),
-        ),
+        child: row,
       ),
     );
   }

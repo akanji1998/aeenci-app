@@ -109,7 +109,10 @@ class MockContributionsRepository implements ContributionsRepository {
         .paymentsJson(DateTime.now())
         .where((p) => p['id'] == paymentId)
         .firstOrNull;
-    if (payment == null) throw const NotFoundException();
+    // Comme l'API : 404 pour un paiement d'un autre membre ou sans reçu.
+    if (payment == null || payment['has_receipt'] != true) {
+      throw const NotFoundException();
+    }
     return mockPdf('Recu de test ${payment['receipt_number']} - AEENCI');
   }
 }

@@ -59,7 +59,8 @@ extension MockPersonaContent on MockPersona {
   }
 
   /// `GET /me/payments` : acompte de l'année en cours, année précédente,
-  /// droit d'adhésion. Du plus récent au plus ancien.
+  /// droit d'adhésion (repris d'avant la plateforme, sans reçu PDF). Du plus
+  /// récent au plus ancien.
   List<Map<String, Object?>> paymentsJson(DateTime now) {
     final current = academicYearOf(now);
     final previous = academicYearOf(DateTime(now.year - 1, now.month));
@@ -73,6 +74,7 @@ extension MockPersonaContent on MockPersona {
         'contribution_year': current,
         'amount': bureau ? 10000 : 2000,
         'method': 'wave',
+        'has_receipt': true,
       },
       {
         'id': memberId * 10 + 2,
@@ -82,6 +84,7 @@ extension MockPersonaContent on MockPersona {
         'contribution_year': previous,
         'amount': 6000,
         'method': 'orange_money',
+        'has_receipt': true,
       },
       {
         'id': memberId * 10 + 1,
@@ -91,6 +94,8 @@ extension MockPersonaContent on MockPersona {
         'contribution_year': null,
         'amount': 2000,
         'method': 'cash',
+        // Repris d'avant la plateforme : reçu sur papier, pas de PDF.
+        'has_receipt': false,
       },
     ];
   }

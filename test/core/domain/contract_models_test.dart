@@ -144,6 +144,14 @@ void main() {
       expect(page.items.first.paidOn, DateTime(2026, 10, 2));
       expect(page.items.last.purpose, PaymentPurpose.admission);
       expect(page.items.last.contributionYear, isNull);
+      // Contrat 3.1 : paiement repris d'avant la plateforme, sans reçu PDF.
+      expect(page.items.first.hasReceipt, isTrue);
+      expect(page.items.last.hasReceipt, isFalse);
+    });
+
+    test('paiement sans has_receipt (backend antérieur à la 3.1) : reçu', () {
+      final json = {...fixtureList('payments').first}..remove('has_receipt');
+      expect(Payment.fromJson(json).hasReceipt, isTrue);
     });
 
     test('coordonnées et Mobile Money', () {

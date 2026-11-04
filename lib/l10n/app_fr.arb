@@ -1223,5 +1223,19 @@
   },
   "signOutSendFirst": "Envoyer d'abord",
   "signOutAnyway": "Se déconnecter quand même",
-  "signOutSendFailed": "L'envoi n'a pas abouti. Réessaie avec du réseau, ou déconnecte-toi quand même."
+  "signOutSendFailed": "L'envoi n'a pas abouti. Réessaie avec du réseau, ou déconnecte-toi quand même.",
+  "paymentPaperReceipt": "Reçu sur papier",
+  "paymentNoReceiptLabel": "{label}, {amount} F CFA, reçu sur papier",
+  "@paymentNoReceiptLabel": {
+    "description": "Paiement repris d'avant la plateforme : pas de reçu PDF.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  }
 }
