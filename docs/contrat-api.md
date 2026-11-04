@@ -1,5 +1,7 @@
 # Contrat d'API — backend, site web et application mobile AEENCI
 
+**Version 3.1 — 4 novembre 2026.** Elle ajoute `has_receipt` aux paiements de l'espace membre : un paiement repris d'avant la plateforme n'a pas de reçu PDF. Rien n'est retiré de la version 3.
+
 **Version 3 — 18 octobre 2026 — validée.** Elle reprend la version 2.1 (18 octobre 2026 : détail d'une actualité, précisions sur la liste des actualités) sans rien en retirer, et ajoute les opportunités ciblées, les offres soumises par les recruteurs et les routes de l'application mobile (voir « Nouveautés de la version 3 » en fin de document). Ce document est **identique dans les trois dépôts** (`aeenci-backend`, `aeenci-site`, `aeenci-app`) : toute modification se fait d'abord ici, dans les trois dépôts à la fois.
 
 Il liste les routes de l'API Laravel (`https://api.aeenci.com/api/v1`, sauf l'authentification par cookie, à la racine) et la forme de chaque ressource. Le backend les implémente ; le site et l'application les consomment et en tirent leurs types et leurs mocks.
@@ -109,7 +111,7 @@ Le membre recensé reçoit une invitation dont le lien pointe vers `https://aeen
 | DELETE | `/me/portfolio-items/{id}` | Profil pro | Supprimer une réalisation ; 204 |
 | GET | `/me/contributions` | Cotisations | Situation par année |
 | GET | `/me/payments` | Cotisations | Historique des paiements non annulés |
-| GET | `/me/payments/{id}/receipt` | Cotisations | Reçu PDF ; **404** si le paiement n'appartient pas au membre connecté |
+| GET | `/me/payments/{id}/receipt` | Cotisations | Reçu PDF ; **404** si le paiement n'appartient pas au membre connecté, ou s'il n'a pas de reçu (`has_receipt` faux) |
 | GET | `/me/registrations` | Mes événements | Inscriptions à venir et passées |
 | DELETE | `/me/registrations/{id}` | Mes événements | Annuler une inscription à venir ; 204 |
 | GET | `/me/attendances?months=12` | Mes événements | Présences aux assemblées de la période |
@@ -287,7 +289,7 @@ Réponse 201. Le compte est créé avec le rôle candidat et **la session est ou
 
 **Cotisation** — `GET /me/contributions` : `year` (« 2026-2027 »), `due_amount`, `paid_amount`, `state` (`unpaid`, `partial`, `paid`, `exempt`).
 
-**Paiement** — `GET /me/payments` : `id`, `receipt_number`, `paid_on` (date), `purpose` (`admission`, `contribution`), `contribution_year?` (« 2026-2027 »), `amount`, `method` (`cash`, `orange_money`, `mtn_momo`, `moov_money`, `wave`, `bank_transfer`, `other`).
+**Paiement** — `GET /me/payments` : `id`, `receipt_number`, `paid_on` (date), `purpose` (`admission`, `contribution`), `contribution_year?` (« 2026-2027 »), `amount`, `method` (`cash`, `orange_money`, `mtn_momo`, `moov_money`, `wave`, `bank_transfer`, `other`), `has_receipt` *(3.1)* (booléen : faux pour un paiement repris d'avant la plateforme, dont le reçu est sur papier ; le site et l'application n'affichent alors pas le téléchargement du reçu).
 
 **Inscription** — `GET /me/registrations` : `id`, `event` (`slug`, `type`, `title`, `starts_at`, `location?`), `created_at`, `can_cancel`.
 
