@@ -31,7 +31,8 @@ abstract interface class ProfileRepository {
   /// `GET /me/educations`.
   Future<List<Education>> fetchEducations();
 
-  Future<Education> createEducation(EducationInput input);
+  /// `POST /me/educations` : renvoie l'`id` créé (201 `{id, created_at}`).
+  Future<int> createEducation(EducationInput input);
 
   Future<Education> updateEducation(int id, EducationInput input);
 
@@ -55,13 +56,15 @@ abstract interface class ProfileRepository {
   /// `PATCH /me/profile/visibility`.
   Future<ProfessionalProfile> setShowcase({required bool isPublic});
 
-  Future<Experience> createExperience(ExperienceInput input);
+  /// `POST /me/experiences` : renvoie l'`id` créé.
+  Future<int> createExperience(ExperienceInput input);
 
   Future<Experience> updateExperience(int id, ExperienceInput input);
 
   Future<void> deleteExperience(int id);
 
-  Future<PortfolioItem> createPortfolioItem(PortfolioInput input);
+  /// `POST /me/portfolio-items` : renvoie l'`id` créé.
+  Future<int> createPortfolioItem(PortfolioInput input);
 
   Future<PortfolioItem> updatePortfolioItem(int id, PortfolioInput input);
 
@@ -72,6 +75,9 @@ class ApiProfileRepository implements ProfileRepository {
   const ApiProfileRepository(this._api);
 
   final ApiClient _api;
+
+  /// Création : le contrat renvoie seulement `{id, created_at}`.
+  static int _createdId(JsonMap json) => (json['id'] as num).toInt();
 
   /// Envoi avec fichier : `POST` + `_method=PATCH`, booléens en 1/0.
   Future<FormData> _form(
@@ -112,12 +118,8 @@ class ApiProfileRepository implements ProfileRepository {
       _api.getList('/me/educations', Education.fromJson);
 
   @override
-  Future<Education> createEducation(EducationInput input) => _api.sendData(
-    'POST',
-    '/me/educations',
-    Education.fromJson,
-    data: input.toJson(),
-  );
+  Future<int> createEducation(EducationInput input) =>
+      _api.sendData('POST', '/me/educations', _createdId, data: input.toJson());
 
   @override
   Future<Education> updateEducation(int id, EducationInput input) =>
@@ -173,10 +175,10 @@ class ApiProfileRepository implements ProfileRepository {
       );
 
   @override
-  Future<Experience> createExperience(ExperienceInput input) => _api.sendData(
+  Future<int> createExperience(ExperienceInput input) => _api.sendData(
     'POST',
     '/me/experiences',
-    Experience.fromJson,
+    _createdId,
     data: input.toJson(),
   );
 
@@ -194,19 +196,18 @@ class ApiProfileRepository implements ProfileRepository {
       _api.send('DELETE', '/me/experiences/$id');
 
   @override
-  Future<PortfolioItem> createPortfolioItem(PortfolioInput input) async =>
-      _api.sendData(
-        'POST',
-        '/me/portfolio-items',
-        PortfolioItem.fromJson,
-        data: input.filePath == null
-            ? input.toJson()
-            : await _form(
-                input.toJson(),
-                fileField: 'file',
-                filePath: input.filePath,
-              ),
-      );
+  Future<int> createPortfolioItem(PortfolioInput input) async => _api.sendData(
+    'POST',
+    '/me/portfolio-items',
+    _createdId,
+    data: input.filePath == null
+        ? input.toJson()
+        : await _form(
+            input.toJson(),
+            fileField: 'file',
+            filePath: input.filePath,
+          ),
+  );
 
   @override
   Future<PortfolioItem> updatePortfolioItem(
@@ -314,11 +315,11 @@ class MockProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<Education> createEducation(EducationInput input) async {
+  Future<int> createEducation(EducationInput input) async {
     final list = _store.educations(await _persona());
-    final json = {'id': _store.nextId(), ..._validEducation(input)};
-    list.insert(0, json);
-    return Education.fromJson(json);
+    final id = _store.nextId();
+    list.insert(0, {'id': id, ..._validEducation(input)});
+    return id;
   }
 
   @override
@@ -392,11 +393,11 @@ class MockProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<Experience> createExperience(ExperienceInput input) async {
+  Future<int> createExperience(ExperienceInput input) async {
     final list = _list(_store.profile(await _persona()), 'experiences');
-    final json = {'id': _store.nextId(), ..._validExperience(input)};
-    list.insert(0, json);
-    return Experience.fromJson(json);
+    final id = _store.nextId();
+    list.insert(0, {'id': id, ..._validExperience(input)});
+    return id;
   }
 
   @override
@@ -426,15 +427,11 @@ class MockProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<PortfolioItem> createPortfolioItem(PortfolioInput input) async {
+  Future<int> createPortfolioItem(PortfolioInput input) async {
     final list = _list(_store.profile(await _persona()), 'portfolio');
-    final json = {
-      'id': _store.nextId(),
-      'file_url': null,
-      ..._validPortfolio(input),
-    };
-    list.add(json);
-    return PortfolioItem.fromJson(json);
+    final id = _store.nextId();
+    list.add({'id': id, 'file_url': null, ..._validPortfolio(input)});
+    return id;
   }
 
   @override
