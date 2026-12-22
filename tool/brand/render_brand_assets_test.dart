@@ -85,20 +85,21 @@ void main() {
         ..writeAsBytesSync(bytes!);
     }
 
-    // Icône complète (iOS, ancien Android) : symbole sur fond blanc.
+    // Icône complète (iOS, ancien Android) : logo carré sur fond blanc.
     await render(
       'icon',
       canvas: 1024,
-      symbol: 760,
+      symbol: 900,
       background: AppColors.light.surfaceRaised,
     );
     // Avant-plan de l'icône adaptative Android : flutter_launcher_icons
-    // ajoute déjà une marge de 16 %, qui place le symbole dans la zone sûre.
-    await render('icon_foreground', canvas: 1024, symbol: 900);
+    // ajoute déjà une marge de 16 % ; le logo est large, ses pointes doivent
+    // rester dans la zone sûre.
+    await render('icon_foreground', canvas: 1024, symbol: 800);
     // Écran de démarrage (et Android 12, dans un cercle de 2/3).
     await render('splash', canvas: 1152, symbol: 640);
-    // Thème sombre : le personnage (couleur ink) serait invisible sur fond
-    // sombre, d'où un disque blanc.
+    // Thème sombre : l'étudiant (noir) et la devise (bleu foncé) seraient
+    // invisibles sur fond sombre, d'où un disque blanc.
     await render(
       'splash_dark',
       canvas: 1152,
