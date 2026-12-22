@@ -1,6 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Android 13 et plus : demandée après l'écran d'explication. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Ajoutées par open_filex, inutiles ici : l'application n'ouvre que ses
+         propres PDF et passe par le sélecteur du système pour les photos.
+         Google Play exige une justification pour ces permissions. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
