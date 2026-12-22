@@ -98,6 +98,25 @@ Les fichiers suivants ne vont jamais dans Git : `google-services.json`, `GoogleS
 - `android/app/src/{dev,prod}/google-services.json.example`
 - `ios/config/{dev,prod}/GoogleService-Info.plist.example`
 
+## Signature et versions (Android)
+
+La version release se signe avec la **clé de téléversement** Google Play, lue dans `android/key.properties` (hors de Git ; modèle : `android/key.properties.example`). Sans ce fichier, la construction release échoue avec un message clair, au lieu d'être signée avec la clé de débogage.
+
+1. Créer la clé une seule fois, et en garder une copie hors du poste :
+
+   ```bash
+   keytool -genkeypair -v -keystore ~/aeenci-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+2. Copier `android/key.properties.example` en `android/key.properties` et le remplir.
+3. Construire l'App Bundle :
+
+   ```bash
+   flutter build appbundle --flavor prod -t lib/main_prod.dart --dart-define=API_BASE_URL=https://api.aeenci.com/api/v1
+   ```
+
+Version : `version: X.Y.Z+N` dans `pubspec.yaml`. `N` augmente à **chaque** envoi sur un store ; `X.Y.Z` est la version visible, comparée à `min_version` et `latest_version` de `/app/config`.
+
 ## Notifications push (Firebase)
 
 Sans configuration Firebase, l'application se construit et fonctionne normalement : les notifications push sont simplement coupées (c'est toujours le cas avec `USE_MOCKS=true`, où la page des composants permet de simuler l'ouverture d'une notification).
