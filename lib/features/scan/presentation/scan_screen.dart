@@ -155,13 +155,13 @@ class _ScanSession extends ConsumerWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(AppRadius.lg),
               child: ColoredBox(
-                color: c.ink,
+                color: c.charcoal,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
                     scanner(context, controller.onDetected),
                     IgnorePointer(
-                      child: CustomPaint(painter: _Corners(c.green)),
+                      child: CustomPaint(painter: _Corners(c.yellow)),
                     ),
                   ],
                 ),
@@ -406,7 +406,8 @@ class _CameraScannerState extends State<CameraScanner> {
                 : l10n.scanCameraError,
             textAlign: TextAlign.center,
             style: context.textTheme.bodyMedium?.copyWith(
-              color: c.surfaceRaised,
+              // Posé sur le fond charcoal de la caméra.
+              color: c.onCharcoal,
             ),
           ),
         ),

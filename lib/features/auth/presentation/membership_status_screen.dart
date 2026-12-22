@@ -255,7 +255,7 @@ class _Step extends StatelessWidget {
     final c = context.colors;
     final (background, foreground) = switch (state) {
       _StepState.done => (c.green, c.onGreen),
-      _StepState.current => (c.blueSoft, c.blue),
+      _StepState.current => (c.charcoalSoft, c.ink),
       _StepState.upcoming => (c.line, c.inkMuted),
     };
     final stateLabel = switch (state) {
@@ -340,7 +340,7 @@ class _Rejected extends StatelessWidget {
                   Text(
                     l10n.statusRejectedReason,
                     style: context.textTheme.titleMedium?.copyWith(
-                      color: c.red,
+                      color: c.ink,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.space1),
@@ -374,13 +374,13 @@ class _Question extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
     return AppCard(
-      color: c.blueSoft,
+      color: c.charcoalSoft,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n.statusQuestionTitle,
-            style: context.textTheme.titleMedium?.copyWith(color: c.blue),
+            style: context.textTheme.titleMedium?.copyWith(color: c.ink),
           ),
           const SizedBox(height: AppSpacing.space1),
           Text(l10n.statusQuestionText, style: context.textTheme.bodySmall),

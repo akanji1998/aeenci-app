@@ -6,7 +6,7 @@ La V1 dote l'AEENCI d'une base de données fiable de ses membres, d'une platefor
 
 ## 1. Contexte et objectifs
 
-L'AEENCI (Association des Élèves et Étudiants Nigérians en Côte d'Ivoire), fondée en 1972, compte des milliers de membres depuis sa création, dont environ 200 membres actifs. Elle n'a pas aujourd'hui de base de données fiable de ses membres.
+L'AEENCI (Association des Élèves et Étudiants Nigérians en Côte d'Ivoire), fondée en 1979, compte des milliers de membres depuis sa création, dont environ 200 membres actifs. Elle n'a pas aujourd'hui de base de données fiable de ses membres.
 
 L'association tient des assemblées mensuelles et organise trois événements annuels : la JOE (Journée d'Orientation et d'Excellence), la Journée de l'emploi et de l'entrepreneuriat, et AEENCI Impact (cohortes de formation au numérique). Ses ressources proviennent des droits d'adhésion, des cotisations annuelles, des dons extérieurs et des recettes de ses événements.
 
@@ -162,7 +162,7 @@ Toutes les ressources passent par un **journal de trésorerie** unique, où chaq
 ### 6.3 Site web (aeenci.com)
 
 1. **Accueil** : présentation, chiffres clés, prochains événements, appel à l'adhésion.
-2. **L'association** : histoire depuis 1972, mission, rubriques, bureau actuel.
+2. **L'association** : histoire depuis 1979, mission, rubriques, bureau actuel.
 3. **Nos aînés** : parcours des aînés qui font la fierté de l'association, et un formulaire « Partager votre parcours » ouvert aux aînés, membres inscrits ou non. Un témoignage n'est publié qu'avec le consentement de l'aîné et après validation de la version finale avec lui ; ses coordonnées ne sont jamais publiées.
 4. **Nos présidents** : galerie des présidents successifs avec leurs mandats.
 5. **Événements** : JOE, Journée de l'emploi, AEENCI Impact, éditions passées, lauréats.
@@ -206,5 +206,5 @@ Règles de confidentialité :
 
 - Montants du barème des cotisations par statut.
 - Liste définitive des postes du bureau (postes par défaut : président, vice-président, secrétaire général, trésorier, commissaire aux comptes, responsable communication, responsable événements, responsable orientation ; mandat d'un an).
-- Historique des présidents depuis 1972 et aînés à mettre en avant, avec photos.
+- Historique des présidents depuis 1979 et aînés à mettre en avant, avec photos.
 - Membre du bureau chargé de vérifier les formalités ARTCI, de la politique de confidentialité et des mentions légales.

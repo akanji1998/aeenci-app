@@ -163,7 +163,9 @@ class NavRow extends StatelessWidget {
                 const SizedBox(width: AppSpacing.space2),
                 Text(
                   trailing!,
-                  style: context.textTheme.titleMedium?.copyWith(color: c.blue),
+                  style: context.textTheme.titleMedium?.copyWith(
+                    color: c.green,
+                  ),
                 ),
               ],
               const SizedBox(width: AppSpacing.space2),

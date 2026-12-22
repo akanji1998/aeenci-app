@@ -449,12 +449,12 @@ class _BureauBox extends StatelessWidget {
             style: AppTypography.label.toTextStyle(color: c.inkMuted),
           ),
           const SizedBox(height: AppSpacing.space3),
-          // Bouton plein bleu de la maquette (secondaire plein du design
-          // system : on-blue sur blue).
+          // Bouton secondaire plein du design system : on-charcoal sur
+          // charcoal.
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: c.blue,
-              foregroundColor: c.onBlue,
+              backgroundColor: c.charcoal,
+              foregroundColor: c.onCharcoal,
             ),
             onPressed: () => context.push(AppRoutes.scan),
             icon: const Icon(LucideIcons.scanLine),

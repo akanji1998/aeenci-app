@@ -56,7 +56,8 @@ class DesignDemoScreen extends ConsumerWidget {
                 runSpacing: AppSpacing.space2,
                 children: [
                   AppBadge(l10n.demoBadgeGreen),
-                  AppBadge(l10n.demoBadgeBlue, tone: AppBadgeTone.blue),
+                  AppBadge(l10n.demoBadgeCharcoal, tone: AppBadgeTone.charcoal),
+                  AppBadge(l10n.demoBadgeYellow, tone: AppBadgeTone.yellow),
                   AppBadge(l10n.demoBadgeRed, tone: AppBadgeTone.red),
                 ],
               ),
@@ -116,7 +117,7 @@ class _FlavorBanner extends StatelessWidget {
         : l10n.demoFlavorApi(flavor, config.apiBaseUrl);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: c.blueSoft,
+        color: c.charcoalSoft,
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: Padding(
@@ -124,13 +125,13 @@ class _FlavorBanner extends StatelessWidget {
         child: Row(
           children: [
             ExcludeSemantics(
-              child: Icon(LucideIcons.flaskConical, color: c.blue),
+              child: Icon(LucideIcons.flaskConical, color: c.ink),
             ),
             const SizedBox(width: AppSpacing.space3),
             Expanded(
               child: Text(
                 text,
-                style: context.textTheme.bodyMedium?.copyWith(color: c.blue),
+                style: context.textTheme.bodyMedium?.copyWith(color: c.ink),
               ),
             ),
           ],
@@ -188,7 +189,7 @@ class _Logos extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Logo complet sur fond clair ; version blanche sur aplat vert.
+        // Logo seul sur fond clair ; logo sur plaque blanche sur aplat vert.
         DecoratedBox(
           decoration: BoxDecoration(
             color: isDark ? c.green : c.surfaceRaised,
@@ -242,7 +243,7 @@ class _Typography extends StatelessWidget {
     final c = context.colors;
     final samples = <(String, AppTextToken, String, Color)>[
       ('display-xl', AppTypography.displayXl, l10n.appTitle, c.green),
-      ('display', AppTypography.display, l10n.motto, c.blue),
+      ('display', AppTypography.display, l10n.motto, c.greenBright),
       ('h1', AppTypography.h1, l10n.demoSampleHeading, c.ink),
       ('h2', AppTypography.h2, l10n.demoSampleHeading, c.ink),
       ('h3', AppTypography.h3, l10n.demoSampleHeading, c.ink),
@@ -281,9 +282,13 @@ class _Swatches extends StatelessWidget {
       ('green', c.green),
       ('green-soft', c.greenSoft),
       ('on-green', c.onGreen),
-      ('blue', c.blue),
-      ('blue-soft', c.blueSoft),
-      ('on-blue', c.onBlue),
+      ('green-bright', c.greenBright),
+      ('charcoal', c.charcoal),
+      ('charcoal-soft', c.charcoalSoft),
+      ('on-charcoal', c.onCharcoal),
+      ('yellow', c.yellow),
+      ('yellow-soft', c.yellowSoft),
+      ('on-yellow', c.onYellow),
       ('red', c.red),
       ('red-soft', c.redSoft),
     ];

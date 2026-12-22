@@ -22,20 +22,20 @@ abstract final class AppTheme {
       onPrimary: c.onGreen,
       primaryContainer: c.greenSoft,
       onPrimaryContainer: c.green,
-      secondary: c.blue,
-      onSecondary: c.onBlue,
-      secondaryContainer: c.blueSoft,
-      onSecondaryContainer: c.blue,
-      tertiary: c.red,
+      secondary: c.charcoal,
+      onSecondary: c.onCharcoal,
+      secondaryContainer: c.charcoalSoft,
+      onSecondaryContainer: c.ink,
+      tertiary: c.yellow,
+      onTertiary: c.onYellow,
+      tertiaryContainer: c.yellowSoft,
+      onTertiaryContainer: c.ink,
+      error: c.danger,
       // Pas de token « on-red » : on-green est blanc en clair et presque noir
       // en sombre, ce qui convient aussi sur red (contraste vérifié en test).
-      onTertiary: c.onGreen,
-      tertiaryContainer: c.redSoft,
-      onTertiaryContainer: c.red,
-      error: c.danger,
       onError: c.onGreen,
       errorContainer: c.redSoft,
-      onErrorContainer: c.danger,
+      onErrorContainer: c.ink,
       surface: c.surface,
       onSurface: c.ink,
       onSurfaceVariant: c.inkMuted,
@@ -194,8 +194,7 @@ abstract final class AppTheme {
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           selectedBackgroundColor: c.greenSoft,
-          // Encre plutôt que vert sur vert pâle : contraste 4,5:1.
-          selectedForegroundColor: c.ink,
+          selectedForegroundColor: c.green,
           foregroundColor: c.ink,
           side: BorderSide(color: c.line, width: 1.5),
           shape: pill,
@@ -239,10 +238,8 @@ abstract final class AppTheme {
         labelStyle: AppTypography.small
             .toTextStyle(color: c.ink)
             .copyWith(fontWeight: FontWeight.w600),
-        // Texte en encre : le vert sur fond vert pâle n'atteint pas 4,5:1 à
-        // cette taille (paire de tokens signalée). La coche reste verte.
         secondaryLabelStyle: AppTypography.small
-            .toTextStyle(color: c.ink)
+            .toTextStyle(color: c.green)
             .copyWith(fontWeight: FontWeight.w700),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space2),
       ),

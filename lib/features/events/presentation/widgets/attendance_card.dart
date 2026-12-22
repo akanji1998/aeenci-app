@@ -118,8 +118,8 @@ class AttendanceCard extends ConsumerWidget {
     border: null,
   ),
   AttendanceState.excused => (
-    background: c.blueSoft,
-    foreground: c.blue,
+    background: c.charcoalSoft,
+    foreground: c.ink,
     border: null,
   ),
   AttendanceState.absent || AttendanceState.unknown => (

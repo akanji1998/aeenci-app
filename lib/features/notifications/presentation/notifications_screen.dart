@@ -191,23 +191,31 @@ class _NotificationTile extends ConsumerWidget {
         c.green,
         c.greenSoft,
       ),
-      NotificationCategory.events => (LucideIcons.calendar, c.blue, c.blueSoft),
-      NotificationCategory.meetings => (LucideIcons.users, c.blue, c.blueSoft),
+      NotificationCategory.events => (
+        LucideIcons.calendar,
+        c.ink,
+        c.charcoalSoft,
+      ),
+      NotificationCategory.meetings => (
+        LucideIcons.users,
+        c.ink,
+        c.charcoalSoft,
+      ),
       NotificationCategory.contributions => (
         LucideIcons.creditCard,
         c.green,
         c.greenSoft,
       ),
-      NotificationCategory.news => (LucideIcons.newspaper, c.red, c.redSoft),
+      NotificationCategory.news => (LucideIcons.newspaper, c.ink, c.yellowSoft),
       NotificationCategory.opportunities => (
         LucideIcons.briefcase,
-        c.blue,
-        c.blueSoft,
+        c.ink,
+        c.charcoalSoft,
       ),
       NotificationCategory.announcements => (
         LucideIcons.megaphone,
-        c.red,
-        c.redSoft,
+        c.ink,
+        c.yellowSoft,
       ),
       NotificationCategory.unknown => (LucideIcons.bell, c.inkMuted, c.line),
     };
@@ -272,7 +280,7 @@ class _NotificationTile extends ConsumerWidget {
                       width: 10,
                       height: 10,
                       decoration: BoxDecoration(
-                        color: c.red,
+                        color: c.greenBright,
                         shape: BoxShape.circle,
                       ),
                     ),

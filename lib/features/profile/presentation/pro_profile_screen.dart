@@ -81,7 +81,7 @@ class _CompletionCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: percent / 100,
                   minHeight: 8,
-                  color: c.blue,
+                  color: c.green,
                   backgroundColor: c.line,
                 ),
               ),

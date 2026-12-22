@@ -219,7 +219,7 @@ class _ShowcaseCardState extends ConsumerState<_ShowcaseCard> {
       decoration: BoxDecoration(
         color: c.surfaceRaised,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: on ? c.blue : c.line, width: on ? 2 : 1),
+        border: Border.all(color: on ? c.green : c.line, width: on ? 2 : 1),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.space4),
@@ -255,7 +255,7 @@ class _ShowcaseCardState extends ConsumerState<_ShowcaseCard> {
                 alignment: AlignmentDirectional.centerStart,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: c.blueSoft,
+                    color: c.charcoalSoft,
                     borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Padding(
@@ -265,7 +265,7 @@ class _ShowcaseCardState extends ConsumerState<_ShowcaseCard> {
                     ),
                     child: Text(
                       badge,
-                      style: AppTypography.label.toTextStyle(color: c.blue),
+                      style: AppTypography.label.toTextStyle(color: c.ink),
                     ),
                   ),
                 ),
@@ -429,7 +429,7 @@ class _PushPermissionBannerState extends ConsumerState<PushPermissionBanner> {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.space3),
       child: AppCard(
-        color: c.redSoft,
+        color: c.yellowSoft,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

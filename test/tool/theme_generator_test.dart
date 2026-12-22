@@ -165,9 +165,13 @@ void main() {
           'green',
           'green-soft',
           'on-green',
-          'blue',
-          'blue-soft',
-          'on-blue',
+          'green-bright',
+          'charcoal',
+          'on-charcoal',
+          'charcoal-soft',
+          'yellow',
+          'on-yellow',
+          'yellow-soft',
           'red',
           'red-soft',
           'link',
@@ -189,7 +193,7 @@ void main() {
         contains("static const String display = 'Bricolage Grotesque';"),
       );
       expect(source, contains('static const displayXl = AppTextToken('));
-      expect(source, contains('green: Color(0xFF008751),'));
+      expect(source, contains('green: Color(0xFF004706),'));
     });
 
     test('lib/core/design/tokens.g.dart est à jour', () {

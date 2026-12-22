@@ -19,7 +19,7 @@ class OfflineBanner extends StatelessWidget {
       liveRegion: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: c.blueSoft,
+          color: c.charcoalSoft,
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Padding(
@@ -30,13 +30,13 @@ class OfflineBanner extends StatelessWidget {
           child: Row(
             children: [
               ExcludeSemantics(
-                child: Icon(LucideIcons.cloudOff, size: 20, color: c.blue),
+                child: Icon(LucideIcons.cloudOff, size: 20, color: c.ink),
               ),
               const SizedBox(width: AppSpacing.space3),
               Expanded(
                 child: Text(
                   l10n.offlineBanner(local, local),
-                  style: context.textTheme.bodySmall?.copyWith(color: c.blue),
+                  style: context.textTheme.bodySmall?.copyWith(color: c.ink),
                 ),
               ),
             ],

@@ -31,8 +31,8 @@ String genderKey(WidgetRef ref) {
 
 AppBadgeTone _tone(OpportunityType type) => switch (type) {
   OpportunityType.internship || OpportunityType.training => AppBadgeTone.green,
-  OpportunityType.scholarship => AppBadgeTone.red,
-  _ => AppBadgeTone.blue,
+  OpportunityType.scholarship => AppBadgeTone.yellow,
+  _ => AppBadgeTone.charcoal,
 };
 
 void _snack(BuildContext context, String message) =>
@@ -123,7 +123,7 @@ class _OpportunityCard extends ConsumerWidget {
     final (state, stateColor) = o.interested
         ? (l10n.opportunityInterestedBadge(genderKey(ref)), c.green)
         : isNew
-        ? (l10n.opportunityNew, c.red)
+        ? (l10n.opportunityNew, c.green)
         : (l10n.opportunitySeen, c.inkMuted);
     final place = [o.organization, ?o.location].join(' · ');
     return Semantics(
@@ -133,7 +133,7 @@ class _OpportunityCard extends ConsumerWidget {
           color: c.surfaceRaised,
           borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
-            color: isNew ? c.blue : c.line,
+            color: isNew ? c.green : c.line,
             width: isNew ? 2 : 1,
           ),
         ),
@@ -351,7 +351,7 @@ class _DetailState extends ConsumerState<_Detail> {
         kv(l10n.opportunityDescription, o.description),
         const SizedBox(height: AppSpacing.space2),
         AppCard(
-          color: c.blueSoft,
+          color: c.charcoalSoft,
           child: MergeSemantics(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

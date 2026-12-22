@@ -194,20 +194,22 @@ class AddToCalendarButton extends ConsumerWidget {
   }
 }
 
-/// Couleurs du bandeau et de l'étiquette selon le type (maquette).
+/// Couleurs du bandeau et de l'étiquette selon le type. L'étiquette blanche
+/// garde les couleurs du thème clair. Jamais de texte directement sur
+/// `greenBright` : contraste insuffisant.
 ({Color band, Color tagBackground, Color tagForeground}) eventTypeColors(
   AppColors c,
   EventType type,
 ) => switch (type) {
   EventType.joe => (
-    band: c.green,
-    tagBackground: c.surfaceRaised,
-    tagForeground: c.green,
+    band: c.greenBright,
+    tagBackground: AppColors.light.surfaceRaised,
+    tagForeground: AppColors.light.green,
   ),
   EventType.employmentDay => (
-    band: c.blue,
-    tagBackground: c.surfaceRaised,
-    tagForeground: c.blue,
+    band: c.charcoal,
+    tagBackground: AppColors.light.surfaceRaised,
+    tagForeground: AppColors.light.charcoal,
   ),
   EventType.impact => (
     band: c.greenSoft,
@@ -215,9 +217,9 @@ class AddToCalendarButton extends ConsumerWidget {
     tagForeground: c.onGreen,
   ),
   EventType.other || EventType.unknown => (
-    band: c.blueSoft,
-    tagBackground: c.blue,
-    tagForeground: c.onBlue,
+    band: c.charcoalSoft,
+    tagBackground: c.charcoal,
+    tagForeground: c.onCharcoal,
   ),
 };
 

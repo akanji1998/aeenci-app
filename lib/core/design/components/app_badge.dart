@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 
-enum AppBadgeTone { green, blue, red }
+enum AppBadgeTone { green, charcoal, yellow, red }
 
-/// Badge en pilule : texte coloré sur son fond teinté.
+/// Badge en pilule : texte vert ou encre sur un fond teinté.
 class AppBadge extends StatelessWidget {
   const AppBadge(this.label, {super.key, this.tone = AppBadgeTone.green});
 
@@ -16,8 +16,10 @@ class AppBadge extends StatelessWidget {
     final c = context.colors;
     final (foreground, background) = switch (tone) {
       AppBadgeTone.green => (c.green, c.greenSoft),
-      AppBadgeTone.blue => (c.blue, c.blueSoft),
-      AppBadgeTone.red => (c.red, c.redSoft),
+      AppBadgeTone.charcoal => (c.ink, c.charcoalSoft),
+      AppBadgeTone.yellow => (c.ink, c.yellowSoft),
+      // Encre : red sur red-soft n'atteint pas 4,5:1.
+      AppBadgeTone.red => (c.ink, c.redSoft),
     };
     return DecoratedBox(
       decoration: BoxDecoration(

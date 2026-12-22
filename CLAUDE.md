@@ -4,7 +4,7 @@ Ce fichier donne le contexte du projet à Claude Code et à tout nouveau contrib
 
 ## Le projet
 
-L'AEENCI (Association des Élèves et Étudiants Nigérians en Côte d'Ivoire), fondée en 1972, se dote d'une plateforme numérique en trois dépôts :
+L'AEENCI (Association des Élèves et Étudiants Nigérians en Côte d'Ivoire), fondée en 1979, se dote d'une plateforme numérique en trois dépôts :
 
 - **Backend** (`aeenci-backend`, Laravel + Filament) : plateforme de gestion `gestion.aeenci.com` et API REST `api.aeenci.com`.
 - **Site** (`aeenci-site`, Next.js) : site public `aeenci.com` et espace membre.
@@ -21,7 +21,7 @@ Documents de référence, dans `docs/` :
 - `docs/design-system.md` — le guide de marque : couleurs, typographie, ton, logo
 - `docs/design/tokens.json` — les valeurs exactes des couleurs (clair et sombre), tailles, espacements et rayons
 - `docs/maquettes/*.dc.html` — le code source des maquettes validées, un écran par fichier
-- `docs/design/logos/` — logo complet, logo blanc et symbole, en SVG
+- `docs/design/logos/` — logo historique en SVG : seul, sur plaque blanche, et en format carré ; `modernise/` garde la version modernisée en réserve, à ne pas embarquer dans l'application
 
 ## Stack
 
@@ -90,6 +90,8 @@ Chaque fonctionnalité a un dépôt abstrait et deux implémentations : `Api…R
 ## Les maquettes
 
 Les fichiers `docs/maquettes/*.dc.html` sont le code source des maquettes validées par le bureau, au format téléphone (390 × 844). Ils ne s'ouvrent pas tels quels dans un navigateur (ils dépendent de l'outil de maquettage), mais se lisent comme du HTML : structure, textes, couleurs, tailles, et dans le bloc `<script>` final, la logique des parties interactives. Reproduis leur structure, leurs contenus et leur hiérarchie avec des widgets Flutter et le thème ; leur code n'est pas à copier. Pour le rendu visuel, demande à la personne une capture.
+
+**Couleurs** : les maquettes portent encore les anciennes couleurs (vert `#008751`, bleu, rouge décoratif). Elles valent pour la structure et les textes ; pour les couleurs, `docs/design/tokens.json` fait foi.
 
 Les textes entre crochets (`[DATE]`, `[PHOTO]`, `[Nom et prénoms]`…) sont des emplacements de contenu : ils viennent de l'API. Ne les remplace jamais par des contenus inventés, sauf dans les mocks, avec des données manifestement factices.
 

@@ -97,7 +97,7 @@ class AuthTitle extends StatelessWidget {
   }
 }
 
-/// Encart d'information sur `blue-soft`.
+/// Encart d'information sur `charcoal-soft`.
 class NoticeBox extends StatelessWidget {
   const NoticeBox(this.text, {super.key});
 
@@ -110,14 +110,14 @@ class NoticeBox extends StatelessWidget {
       liveRegion: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: c.blueSoft,
+          color: c.charcoalSoft,
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.space4),
           child: Text(
             text,
-            style: context.textTheme.bodyMedium?.copyWith(color: c.blue),
+            style: context.textTheme.bodyMedium?.copyWith(color: c.ink),
           ),
         ),
       ),

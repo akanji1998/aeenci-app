@@ -242,7 +242,7 @@ class _Header extends ConsumerWidget {
             onPressed: () => context.push(AppRoutes.notifications),
             icon: Badge(
               isLabelVisible: unread > 0,
-              backgroundColor: c.red,
+              backgroundColor: c.greenBright,
               smallSize: 10,
               child: const Icon(LucideIcons.bell),
             ),
@@ -267,9 +267,6 @@ class _ContributionCard extends StatelessWidget {
     final progress = due <= 0
         ? 1.0
         : (contribution.paidAmount / due).clamp(0.0, 1.0);
-    final settled =
-        contribution.state == ContributionState.paid ||
-        contribution.state == ContributionState.exempt;
     final message = switch (contribution.state) {
       ContributionState.paid => l10n.homeContributionUpToDate,
       ContributionState.exempt => l10n.homeContributionExempt,
@@ -314,7 +311,13 @@ class _ContributionCard extends StatelessWidget {
                       child: Text(
                         contribution.state.label(l10n),
                         style: AppTypography.label.toTextStyle(
-                          color: settled ? brand.green : brand.red,
+                          color: switch (contribution.state) {
+                            ContributionState.paid ||
+                            ContributionState.exempt => brand.green,
+                            ContributionState.unpaid => brand.red,
+                            ContributionState.partial ||
+                            ContributionState.unknown => brand.ink,
+                          },
                         ),
                       ),
                     ),
@@ -406,8 +409,8 @@ class _Upcoming extends ConsumerWidget {
               ? null
               : _DateTile(
                   date: next.date,
-                  background: c.blueSoft,
-                  foreground: c.blue,
+                  background: c.charcoalSoft,
+                  foreground: c.ink,
                   title: l10n.homeMeetingTitle,
                   subtitle: [
                     if (next.location != null) next.location!,
@@ -540,12 +543,12 @@ class _OpportunitiesCard extends StatelessWidget {
               children: [
                 Text(
                   l10n.homeOpportunitiesTitle,
-                  style: context.textTheme.titleSmall?.copyWith(color: c.blue),
+                  style: context.textTheme.titleSmall?.copyWith(color: c.green),
                 ),
                 if (data.unseenCount > 0)
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      color: c.redSoft,
+                      color: c.green,
                       borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                     child: Padding(
@@ -555,7 +558,9 @@ class _OpportunitiesCard extends StatelessWidget {
                       ),
                       child: Text(
                         l10n.homeOpportunitiesNew(data.unseenCount),
-                        style: AppTypography.label.toTextStyle(color: c.red),
+                        style: AppTypography.label.toTextStyle(
+                          color: c.onGreen,
+                        ),
                       ),
                     ),
                   ),
@@ -634,12 +639,12 @@ class _ScanCard extends StatelessWidget {
     final c = context.colors;
     return MergeSemantics(
       child: AppCard(
-        color: c.blueSoft,
+        color: c.charcoalSoft,
         onTap: () => context.push(AppRoutes.scan),
         child: Row(
           children: [
             ExcludeSemantics(
-              child: Icon(LucideIcons.scanLine, color: c.blue, size: 32),
+              child: Icon(LucideIcons.scanLine, color: c.green, size: 32),
             ),
             const SizedBox(width: AppSpacing.space3),
             Expanded(
@@ -649,7 +654,7 @@ class _ScanCard extends StatelessWidget {
                   Text(
                     l10n.scanHomeTitle,
                     style: context.textTheme.titleMedium?.copyWith(
-                      color: c.blue,
+                      color: c.green,
                     ),
                   ),
                   Text(l10n.scanHomeText, style: context.textTheme.bodySmall),
@@ -657,7 +662,7 @@ class _ScanCard extends StatelessWidget {
               ),
             ),
             ExcludeSemantics(
-              child: Icon(LucideIcons.chevronRight, color: c.blue),
+              child: Icon(LucideIcons.chevronRight, color: c.green),
             ),
           ],
         ),

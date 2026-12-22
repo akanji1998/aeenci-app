@@ -13,10 +13,7 @@ double contrast(Color a, Color b) {
 
 /// Couples sous 4,5:1 dans tokens.json, alors que design-system.md annonce
 /// le contraire. À corriger dans les tokens (trois dépôts), pas ici.
-const _knownContrastGaps = <String, Set<String>>{
-  'clair': {'green / surface', 'green / green-soft', 'red / red-soft'},
-  'sombre': {},
-};
+const _knownContrastGaps = <String, Set<String>>{'clair': {}, 'sombre': {}};
 
 void main() {
   for (final (name, theme, colors, brightness) in [
@@ -33,7 +30,9 @@ void main() {
         final s = theme.colorScheme;
         expect(s.primary, colors.green);
         expect(s.onPrimary, colors.onGreen);
-        expect(s.secondary, colors.blue);
+        expect(s.secondary, colors.charcoal);
+        expect(s.tertiary, colors.yellow);
+        expect(s.onErrorContainer, colors.ink);
         expect(s.error, colors.danger);
         expect(s.surface, colors.surface);
         expect(s.onSurface, colors.ink);
@@ -91,11 +90,13 @@ void main() {
           'green / surface': (colors.green, colors.surface),
           'green / green-soft': (colors.green, colors.greenSoft),
           'on-green / green': (colors.onGreen, colors.green),
-          'blue / surface': (colors.blue, colors.surface),
-          'blue / blue-soft': (colors.blue, colors.blueSoft),
-          'on-blue / blue': (colors.onBlue, colors.blue),
+          'on-charcoal / charcoal': (colors.onCharcoal, colors.charcoal),
+          'ink / charcoal-soft': (colors.ink, colors.charcoalSoft),
+          'green / charcoal-soft': (colors.green, colors.charcoalSoft),
+          'on-yellow / yellow': (colors.onYellow, colors.yellow),
+          'ink / yellow-soft': (colors.ink, colors.yellowSoft),
           'red / surface': (colors.red, colors.surface),
-          'red / red-soft': (colors.red, colors.redSoft),
+          'ink / red-soft': (colors.ink, colors.redSoft),
           'on-error / error': (
             theme.colorScheme.onError,
             theme.colorScheme.error,
@@ -115,6 +116,13 @@ void main() {
             expect(ratio, greaterThanOrEqualTo(4.5), reason: label);
           }
         }
+      });
+
+      test('green-bright, accent sans petit texte : 3:1 sur surface', () {
+        expect(
+          contrast(colors.greenBright, colors.surface),
+          greaterThanOrEqualTo(3),
+        );
       });
     });
   }

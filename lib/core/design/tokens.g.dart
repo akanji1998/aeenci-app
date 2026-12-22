@@ -16,11 +16,15 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.ink,
     required this.inkMuted,
     required this.green,
-    required this.greenSoft,
     required this.onGreen,
-    required this.blue,
-    required this.blueSoft,
-    required this.onBlue,
+    required this.greenBright,
+    required this.greenSoft,
+    required this.charcoal,
+    required this.onCharcoal,
+    required this.charcoalSoft,
+    required this.yellow,
+    required this.onYellow,
+    required this.yellowSoft,
     required this.red,
     required this.redSoft,
     required this.link,
@@ -37,37 +41,49 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Filets, séparateurs, bordures de champs au repos.
   final Color line;
 
-  /// Texte principal, sur surface et surface-raised.
+  /// Anthracite de la charte. Texte principal et titres, sur surface, surface-raised et les fonds teintés.
   final Color ink;
 
   /// Texte secondaire, métadonnées, légendes, sur surface et surface-raised.
   final Color inkMuted;
 
-  /// Couleur principale, celle des rubans du logo et du drapeau nigérian : boutons principaux, en-têtes, éléments de marque. En texte, sur surface ou green-soft.
+  /// Vert foncé de la charte, couleur principale : boutons principaux, liens, grands blocs, petit texte de marque. En texte, sur surface, surface-raised ou un fond teinté.
   final Color green;
-
-  /// Fond teinté de sections et de badges, derrière un texte green ou ink.
-  final Color greenSoft;
 
   /// Texte et icônes posés sur un aplat green (libellé du bouton principal).
   final Color onGreen;
 
-  /// Couleur secondaire, celle de la devise : titres d'accroche, liens, éléments de navigation. En texte, sur surface ou blue-soft.
-  final Color blue;
+  /// Vert vif de la charte, en accent : mot fort d'un grand titre, chiffres clés, icônes, aplats sans texte, rubans du symbole. Jamais en petit texte ni sous un petit texte : le contraste n'est que de 3:1 environ.
+  final Color greenBright;
 
-  /// Fond teinté derrière un texte blue (encarts, étiquettes de catégorie).
-  final Color blueSoft;
+  /// Fond teinté de sections et de badges, derrière un texte green ou ink.
+  final Color greenSoft;
 
-  /// Texte posé sur un aplat blue (bandeau, bouton secondaire plein).
-  final Color onBlue;
+  /// Anthracite de la charte, en aplat : bandeaux, bouton secondaire, badges pleins. Pour le texte, utiliser ink.
+  final Color charcoal;
 
-  /// Accent rare, celui du nom AEENCI : chiffres clés, badge « Nouveau », un mot souligné. Jamais en grande surface. En texte, sur surface ou red-soft.
+  /// Texte posé sur un aplat charcoal.
+  final Color onCharcoal;
+
+  /// Fond neutre teinté derrière un texte ink ou green (encarts, étiquettes de catégorie).
+  final Color charcoalSoft;
+
+  /// Jaune de la charte, accent rare : rang d'un lauréat, bouton sur un bandeau charcoal, repère. Jamais en texte sur fond clair.
+  final Color yellow;
+
+  /// Texte et icônes posés sur un aplat yellow.
+  final Color onYellow;
+
+  /// Fond teinté chaud derrière un texte ink.
+  final Color yellowSoft;
+
+  /// Hors charte, réservé aux erreurs, refus et retards. Jamais décoratif.
   final Color red;
 
-  /// Fond teinté derrière un texte red (badge, alerte d'erreur).
+  /// Fond des alertes d'erreur et des badges de refus, derrière un texte ink.
   final Color redSoft;
 
-  /// Liens : alias de blue.
+  /// Liens : alias de green.
   final Color link;
 
   /// Anneau de focus clavier, 2px, sur tous les éléments interactifs.
@@ -77,21 +93,25 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color danger;
 
   static const light = AppColors(
-    surface: Color(0xFFFBFAF6),
+    surface: Color(0xFFFAFAF8),
     surfaceRaised: Color(0xFFFFFFFF),
-    line: Color(0xFFE1E5DD),
-    ink: Color(0xFF13201A),
-    inkMuted: Color(0xFF55615A),
-    green: Color(0xFF008751),
-    greenSoft: Color(0xFFE3F4EB),
+    line: Color(0xFFE2E4E0),
+    ink: Color(0xFF353635),
+    inkMuted: Color(0xFF5C5E5C),
+    green: Color(0xFF004706),
     onGreen: Color(0xFFFFFFFF),
-    blue: Color(0xFF2B3990),
-    blueSoft: Color(0xFFE8EBF8),
-    onBlue: Color(0xFFFFFFFF),
+    greenBright: Color(0xFF179D4F),
+    greenSoft: Color(0xFFE3F4EA),
+    charcoal: Color(0xFF353635),
+    onCharcoal: Color(0xFFFFFFFF),
+    charcoalSoft: Color(0xFFEDEEEB),
+    yellow: Color(0xFFFFB400),
+    onYellow: Color(0xFF353635),
+    yellowSoft: Color(0xFFFFF1CC),
     red: Color(0xFFD7262E),
     redSoft: Color(0xFFFDE8E8),
-    link: Color(0xFF2B3990),
-    focus: Color(0xFF2B3990),
+    link: Color(0xFF004706),
+    focus: Color(0xFF004706),
     danger: Color(0xFFD7262E),
   );
 
@@ -102,15 +122,19 @@ class AppColors extends ThemeExtension<AppColors> {
     ink: Color(0xFFEEF3EF),
     inkMuted: Color(0xFFA7B4AC),
     green: Color(0xFF34C27F),
-    greenSoft: Color(0xFF0F2F20),
     onGreen: Color(0xFF08140E),
-    blue: Color(0xFF9AA6F2),
-    blueSoft: Color(0xFF1C2350),
-    onBlue: Color(0xFF0D1230),
+    greenBright: Color(0xFF2BB469),
+    greenSoft: Color(0xFF0F2F20),
+    charcoal: Color(0xFF3A3F3C),
+    onCharcoal: Color(0xFFFFFFFF),
+    charcoalSoft: Color(0xFF252D28),
+    yellow: Color(0xFFFFB400),
+    onYellow: Color(0xFF1D1E1D),
+    yellowSoft: Color(0xFF3A2D0A),
     red: Color(0xFFFF7378),
     redSoft: Color(0xFF3A1214),
-    link: Color(0xFF9AA6F2),
-    focus: Color(0xFF9AA6F2),
+    link: Color(0xFF34C27F),
+    focus: Color(0xFF34C27F),
     danger: Color(0xFFFF7378),
   );
 
@@ -122,11 +146,15 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? ink,
     Color? inkMuted,
     Color? green,
-    Color? greenSoft,
     Color? onGreen,
-    Color? blue,
-    Color? blueSoft,
-    Color? onBlue,
+    Color? greenBright,
+    Color? greenSoft,
+    Color? charcoal,
+    Color? onCharcoal,
+    Color? charcoalSoft,
+    Color? yellow,
+    Color? onYellow,
+    Color? yellowSoft,
     Color? red,
     Color? redSoft,
     Color? link,
@@ -140,11 +168,15 @@ class AppColors extends ThemeExtension<AppColors> {
       ink: ink ?? this.ink,
       inkMuted: inkMuted ?? this.inkMuted,
       green: green ?? this.green,
-      greenSoft: greenSoft ?? this.greenSoft,
       onGreen: onGreen ?? this.onGreen,
-      blue: blue ?? this.blue,
-      blueSoft: blueSoft ?? this.blueSoft,
-      onBlue: onBlue ?? this.onBlue,
+      greenBright: greenBright ?? this.greenBright,
+      greenSoft: greenSoft ?? this.greenSoft,
+      charcoal: charcoal ?? this.charcoal,
+      onCharcoal: onCharcoal ?? this.onCharcoal,
+      charcoalSoft: charcoalSoft ?? this.charcoalSoft,
+      yellow: yellow ?? this.yellow,
+      onYellow: onYellow ?? this.onYellow,
+      yellowSoft: yellowSoft ?? this.yellowSoft,
       red: red ?? this.red,
       redSoft: redSoft ?? this.redSoft,
       link: link ?? this.link,
@@ -163,11 +195,15 @@ class AppColors extends ThemeExtension<AppColors> {
       ink: Color.lerp(ink, other.ink, t)!,
       inkMuted: Color.lerp(inkMuted, other.inkMuted, t)!,
       green: Color.lerp(green, other.green, t)!,
-      greenSoft: Color.lerp(greenSoft, other.greenSoft, t)!,
       onGreen: Color.lerp(onGreen, other.onGreen, t)!,
-      blue: Color.lerp(blue, other.blue, t)!,
-      blueSoft: Color.lerp(blueSoft, other.blueSoft, t)!,
-      onBlue: Color.lerp(onBlue, other.onBlue, t)!,
+      greenBright: Color.lerp(greenBright, other.greenBright, t)!,
+      greenSoft: Color.lerp(greenSoft, other.greenSoft, t)!,
+      charcoal: Color.lerp(charcoal, other.charcoal, t)!,
+      onCharcoal: Color.lerp(onCharcoal, other.onCharcoal, t)!,
+      charcoalSoft: Color.lerp(charcoalSoft, other.charcoalSoft, t)!,
+      yellow: Color.lerp(yellow, other.yellow, t)!,
+      onYellow: Color.lerp(onYellow, other.onYellow, t)!,
+      yellowSoft: Color.lerp(yellowSoft, other.yellowSoft, t)!,
       red: Color.lerp(red, other.red, t)!,
       redSoft: Color.lerp(redSoft, other.redSoft, t)!,
       link: Color.lerp(link, other.link, t)!,

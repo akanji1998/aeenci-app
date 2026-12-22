@@ -103,7 +103,7 @@ class _EducationCard extends StatelessWidget {
               children: [
                 Text(
                   levelLabel,
-                  style: AppTypography.label.toTextStyle(color: c.blue),
+                  style: AppTypography.label.toTextStyle(color: c.green),
                 ),
                 if (years != null)
                   Text(years, style: context.textTheme.bodySmall),

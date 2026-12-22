@@ -185,7 +185,8 @@ class _Eyebrow extends StatelessWidget {
   );
 }
 
-/// Badge d'état d'une cotisation : vert si réglée, rouge sinon.
+/// Badge d'état d'une cotisation : vert si réglée ou exonérée, neutre si
+/// partielle, rouge si impayée.
 class _StateBadge extends StatelessWidget {
   const _StateBadge({required this.state, this.onGreen = false});
 
@@ -198,14 +199,16 @@ class _StateBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    final settled =
-        state == ContributionState.paid || state == ContributionState.exempt;
-    final (background, foreground) = onGreen
-        ? (
-            AppColors.light.surfaceRaised,
-            settled ? AppColors.light.green : AppColors.light.red,
-          )
-        : (settled ? c.greenSoft : c.redSoft, settled ? c.green : c.red);
+    // Pastille blanche sur l'aplat vert : couleurs du thème clair.
+    const brand = AppColors.light;
+    final (background, foreground) = switch (state) {
+      ContributionState.paid || ContributionState.exempt =>
+        onGreen ? (brand.surfaceRaised, brand.green) : (c.greenSoft, c.green),
+      ContributionState.unpaid =>
+        onGreen ? (brand.surfaceRaised, brand.red) : (c.redSoft, c.ink),
+      ContributionState.partial || ContributionState.unknown =>
+        onGreen ? (brand.surfaceRaised, brand.ink) : (c.charcoalSoft, c.ink),
+    };
     return _Pill(
       text: state.label(l10n),
       background: background,
@@ -355,13 +358,13 @@ class _HowToPay extends StatelessWidget {
       container: true,
       label: l10n.howToPayTitle,
       child: AppCard(
-        color: c.blueSoft,
+        color: c.charcoalSoft,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
               l10n.howToPayTitle,
-              style: context.textTheme.titleLarge?.copyWith(color: c.blue),
+              style: context.textTheme.titleLarge?.copyWith(color: c.ink),
             ),
             const SizedBox(height: AppSpacing.space1),
             Text(
