@@ -1,5 +1,7 @@
 # Contrat d'API — backend, site web et application mobile AEENCI
 
+**Version 3.2 — 22 décembre 2026.** Elle ajoute l'appel aux dons sur le site (`/donations/info`, `/donation-pledges`). Rien n'est retiré de la version 3.1. L'application mobile n'est pas concernée.
+
 **Version 3.1 — 4 novembre 2026.** Elle ajoute `has_receipt` aux paiements de l'espace membre : un paiement repris d'avant la plateforme n'a pas de reçu PDF. Rien n'est retiré de la version 3.
 
 **Version 3 — 18 octobre 2026 — validée.** Elle reprend la version 2.1 (18 octobre 2026 : détail d'une actualité, précisions sur la liste des actualités) sans rien en retirer, et ajoute les opportunités ciblées, les offres soumises par les recruteurs et les routes de l'application mobile (voir « Nouveautés de la version 3 » en fin de document). Ce document est **identique dans les trois dépôts** (`aeenci-backend`, `aeenci-site`, `aeenci-app`) : toute modification se fait d'abord ici, dans les trois dépôts à la fois.
@@ -83,6 +85,8 @@ Le membre recensé reçoit une invitation dont le lien pointe vers `https://aeen
 | GET | `/membership-fees` | Accueil, Adhésion | Droit d'adhésion en vigueur par catégorie |
 | GET | `/education-levels` | Adhésion, Ma fiche | Niveaux d'études proposés (liste tenue par le bureau) |
 | POST | `/membership-applications` | Adhésion | Demande d'adhésion complète, avec création du compte |
+| GET | `/donations/info` | Bouton de don *(v3.2)* | Appel aux dons ouvert ou non, et comptes où envoyer un don |
+| POST | `/donation-pledges` | Bouton de don *(v3.2)* | Don signalé par un visiteur, sans compte |
 | POST | `/recruiter-offers` | Talents · Publier une offre *(v3)* | Offre soumise par un recruteur, sans compte |
 | GET | `/recruiter-offers/confirm/{token}` | Confirmation de l'e-mail du recruteur *(v3)* | Lien signé de l'e-mail |
 | GET | `/recruiter-offers/status/{status_token}` | Suivi privé de l'offre *(v3)* | État de l'offre pour le recruteur |
@@ -373,3 +377,26 @@ Format de `qr_payload` : `AEENCI1.<données>.<signature>`, où `<données>` est 
 ```
 
 Réponse 200 : `results[]`, un par scan, dans le même ordre : `qr_payload`, `outcome` (`recorded` : présence enregistrée ; `already_recorded` ; `invalid` : signature fausse ou format inconnu ; `expired` ; `not_member` : fiche non admise ou archivée), `member?` (`full_name`, `member_number`, `photo_url?`) sauf si `invalid`. Au plus 200 scans par envoi. Un scan enregistre une présence `present` ; il ne remplace jamais une présence déjà saisie à la main.
+
+---
+
+## Nouveautés de la version 3.2 : dons
+
+**Bouton de don** — `GET /donations/info` : `is_open` (booléen), `message?` (phrase d'invitation, 200 caractères au plus), `suggested_amounts[]` (trois entiers au plus, en F CFA), `accounts[]` (`method` : `orange_money`, `mtn_momo`, `moov_money`, `wave` ; `number` ; `account_name` ; `payment_url?` : lien de paiement de l'opérateur, en `https`). `is_open` vaut `false`, `message` vaut `null` et les deux listes sont vides tant que le trésorier n'a pas ouvert les dons ou qu'aucun compte n'est renseigné. Le site masque alors le bouton.
+
+**Don signalé** — `POST /donation-pledges` (JSON) :
+
+| Champ | Règle |
+| --- | --- |
+| `amount` | entier en F CFA, 1 au moins |
+| `method` | une des valeurs de `accounts[].method` |
+| `name` | obligatoire, 255 caractères au plus |
+| `email` | obligatoire, pour l'envoi du reçu |
+| `transaction_reference` | facultatif, 255 caractères au plus |
+| `message` | facultatif, 280 caractères au plus |
+| `privacy_consent` | doit valoir `true` |
+| `website_confirm` | champ piège, doit rester vide |
+
+Réponse **202 sans corps** quand la validation passe, y compris si le champ piège est rempli (rien n'est alors créé). 422 en cas d'erreur, ou sous `donation` si les dons sont fermés. 429 au-delà de 5 envois par heure et par adresse IP.
+
+Un don signalé n'est **pas** un don reçu : il ne devient une écriture et un reçu qu'après confirmation du trésorier. Aucune route ne renvoie de donateur, de message, de don signalé ni de montant collecté.
