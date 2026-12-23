@@ -7,6 +7,10 @@ import 'mock_data.dart';
 
 String _iso(DateTime date) => date.toUtc().toIso8601String();
 
+/// Dans [days] jours, à une heure ronde.
+String _at(DateTime now, int days, int hour) =>
+    _iso(DateTime(now.year, now.month, now.day + days, hour));
+
 String _day(DateTime date) =>
     '${date.year.toString().padLeft(4, '0')}-'
     '${date.month.toString().padLeft(2, '0')}-'
@@ -108,9 +112,9 @@ extension MockPersonaContent on MockPersona {
         'event': {
           'slug': 'evenement-test-a-venir',
           'type': 'joe',
-          'title': 'JOE de test',
-          'starts_at': _iso(now.add(const Duration(days: 12, hours: 2))),
-          'location': 'Lieu de test',
+          'title': 'Journée d\'Orientation et d\'Excellence',
+          'starts_at': _at(now, 12, 9),
+          'location': 'Salle polyvalente, Abidjan',
         },
         'created_at': _iso(now.subtract(const Duration(days: 3))),
         'can_cancel': true,
@@ -120,7 +124,7 @@ extension MockPersonaContent on MockPersona {
         'event': {
           'slug': 'evenement-test-passe',
           'type': 'other',
-          'title': 'Événement passé de test',
+          'title': 'Atelier CV et entretien',
           'starts_at': _iso(now.subtract(const Duration(days: 40))),
           'location': null,
         },
@@ -160,8 +164,8 @@ extension MockPersonaContent on MockPersona {
       'seen': seen,
       'interested': false,
       'description':
-          'Description de test : missions et profil recherché, telles que '
-          'transmises au bureau.',
+          'L\'organisation cherche une personne rigoureuse, à l\'aise avec '
+          'les outils bureautiques et le travail en équipe.',
       'apply_method': applyMethod,
       'apply_url': applyUrl,
       'apply_email': applyEmail,
@@ -181,44 +185,44 @@ extension MockPersonaContent on MockPersona {
       offer(
         id: 40,
         type: 'job',
-        title: 'Offre d\'emploi de test',
-        organization: 'Organisation Test',
+        title: 'Assistant administratif',
+        organization: 'Organisation Exemple',
         location: 'Abidjan',
         deadlineIn: const Duration(days: 20),
         receivedAgo: const Duration(days: 1),
         applyMethod: 'url',
         applyUrl: 'https://exemple.com/candidature',
         matchedOn: {
-          'domains': ['Domaine de test'],
+          'domains': ['Administration'],
           'cities': ['Abidjan'],
         },
       ),
       offer(
         id: 39,
         type: 'internship',
-        title: 'Stage de test',
-        organization: 'Entreprise Test',
+        title: 'Stage en communication',
+        organization: 'Entreprise Exemple',
         receivedAgo: const Duration(days: 4),
         applyMethod: 'email',
         applyEmail: 'recrutement@exemple.com',
         jobDescriptionUrl:
             'https://api.aeenci.com/api/v1/me/opportunities/39/job-description',
         matchedOn: {
-          'skills': ['Compétence de test'],
+          'skills': ['Rédaction'],
           'categories': ['student'],
         },
       ),
       offer(
         id: 38,
         type: 'scholarship',
-        title: 'Bourse de test',
-        organization: 'Fondation Test',
+        title: 'Bourse d\'études',
+        organization: 'Fondation Exemple',
         location: 'Bouaké',
         deadlineIn: const Duration(days: 45),
         receivedAgo: const Duration(days: 9),
         seen: true,
         applyMethod: 'via_bureau',
-        applyNote: 'Dépose ton dossier de test au secrétariat du bureau.',
+        applyNote: 'Dépose ton dossier au secrétariat du bureau.',
         matchedOn: {
           'education_levels': ['Licence'],
         },
@@ -226,8 +230,8 @@ extension MockPersonaContent on MockPersona {
       offer(
         id: 37,
         type: 'training',
-        title: 'Formation de test',
-        organization: 'Centre Test',
+        title: 'Formation en bureautique',
+        organization: 'Centre Exemple',
         receivedAgo: const Duration(days: 15),
         seen: true,
         applyMethod: 'url',
@@ -240,11 +244,11 @@ extension MockPersonaContent on MockPersona {
   /// le membre du bureau a un profil complet.
   Map<String, Object?> get professionalProfileJson => this == MockPersona.bureau
       ? {
-          'headline': 'Titre de test',
+          'headline': 'Développeur web junior',
           'domain': 'Informatique',
           'city': 'Abidjan',
           'summary': null,
-          'skills': ['Compétence A', 'Compétence B'],
+          'skills': ['Laravel', 'Bases de données'],
           'languages': <Object?>[],
           'experiences': <Object?>[],
           'portfolio': <Object?>[],
@@ -325,7 +329,7 @@ extension MockPersonaContent on MockPersona {
       item(
         5,
         'news',
-        'Actualité de test n° 1',
+        'Les inscriptions à la JOE sont ouvertes',
         '/actualites/actualite-test-1',
         const Duration(days: 3),
       ),
@@ -364,19 +368,29 @@ Map<String, Object?> mockNextMeetingJson(DateTime now) {
     now.day + (daysToSaturday == 0 ? 7 : daysToSaturday),
   );
   return {
-    'data': {'date': _day(date), 'location': 'Lieu de l\'assemblée (test)'},
+    'data': {'date': _day(date), 'location': 'Salle de réunion, Abidjan'},
   };
 }
 
-/// `GET /news` : sept actualités de test, la plus récente d'abord. La
+const _newsTitles = [
+  'Les inscriptions à la JOE sont ouvertes',
+  'Retour sur l\'assemblée mensuelle',
+  'Préparer son CV : nos conseils',
+  'Collecte de manuels scolaires',
+  'Appel à bénévoles',
+  'Tournoi sportif : les résultats',
+  'Bienvenue aux nouveaux membres',
+];
+
+/// `GET /news` : sept actualités factices, la plus récente d'abord. La
 /// première montre le Markdown du corps (titres, listes, liens).
 List<Map<String, Object?>> mockNewsJson(DateTime now) => [
   for (var i = 1; i <= 7; i++)
     {
       'id': i,
       'slug': 'actualite-test-$i',
-      'title': 'Actualité de test n° $i',
-      'excerpt': 'Chapeau de test.',
+      'title': _newsTitles[i - 1],
+      'excerpt': 'Les dernières nouvelles de l\'association.',
       'body': i == 1
           ? '## Intertitre de test\n\n'
                 'Paragraphe **de test** avec un mot en *italique* et un '
@@ -397,13 +411,14 @@ List<Map<String, Object?>> mockUpcomingEventsJson(DateTime now) => [
     'id': 10,
     'slug': 'evenement-test-a-venir',
     'type': 'joe',
-    'title': 'JOE de test',
-    'summary': 'Résumé de test de la journée.',
-    'description': 'Description de test de la journée d\'orientation.',
+    'title': 'Journée d\'Orientation et d\'Excellence',
+    'summary': 'Choisir sa filière et rencontrer des aînés.',
+    'description':
+        'Une journée pour choisir sa filière et rencontrer des aînés.',
     'edition': now.year,
-    'starts_at': _iso(now.add(const Duration(days: 12, hours: 2))),
-    'ends_at': _iso(now.add(const Duration(days: 12, hours: 8))),
-    'location': 'Lieu de test',
+    'starts_at': _at(now, 12, 9),
+    'ends_at': _at(now, 12, 16),
+    'location': 'Salle polyvalente, Abidjan',
     'audience': 'Ouvert à tous',
     'image_url': null,
     'registration_open': true,
@@ -413,13 +428,14 @@ List<Map<String, Object?>> mockUpcomingEventsJson(DateTime now) => [
     'id': 11,
     'slug': 'journee-emploi-test',
     'type': 'employment_day',
-    'title': 'Journée de l\'emploi de test',
-    'summary': 'Résumé de test.',
-    'description': 'Description de test de la journée de l\'emploi.',
+    'title': 'Journée de l\'emploi et de l\'entrepreneuriat',
+    'summary': 'Rencontres avec des recruteurs.',
+    'description':
+        'Échanges avec des recruteurs et conseils pour les candidatures.',
     'edition': now.year,
-    'starts_at': _iso(now.add(const Duration(days: 20, hours: 1))),
+    'starts_at': _at(now, 20, 10),
     'ends_at': null,
-    'location': 'Autre lieu de test',
+    'location': 'Centre de conférences, Abidjan',
     'audience': 'Membres et partenaires',
     'image_url': null,
     'registration_open': true,
@@ -429,11 +445,11 @@ List<Map<String, Object?>> mockUpcomingEventsJson(DateTime now) => [
     'id': 12,
     'slug': 'impact-test',
     'type': 'impact',
-    'title': 'Programme Impact de test',
-    'summary': 'Résumé de test.',
-    'description': 'Description de test du programme.',
+    'title': 'AEENCI Impact',
+    'summary': 'Une cohorte de formation pour les membres.',
+    'description': 'Le programme de formation de l\'association.',
     'edition': null,
-    'starts_at': _iso(now.add(const Duration(days: 30))),
+    'starts_at': _at(now, 30, 14),
     'ends_at': null,
     'location': null,
     'audience': null,
@@ -445,13 +461,13 @@ List<Map<String, Object?>> mockUpcomingEventsJson(DateTime now) => [
     'id': 13,
     'slug': 'evenement-ferme-test',
     'type': 'other',
-    'title': 'Événement de test complet',
-    'summary': 'Résumé de test.',
-    'description': 'Les inscriptions de cet événement de test sont fermées.',
+    'title': 'Tournoi sportif',
+    'summary': 'Une journée de sport entre membres.',
+    'description': 'Les inscriptions sont fermées.',
     'edition': null,
-    'starts_at': _iso(now.add(const Duration(days: 8))),
+    'starts_at': _at(now, 8, 15),
     'ends_at': null,
-    'location': 'Lieu de test',
+    'location': 'Salle polyvalente, Abidjan',
     'audience': null,
     'image_url': null,
     'registration_open': false,

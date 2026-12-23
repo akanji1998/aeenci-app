@@ -96,7 +96,7 @@ void main() {
     await scrollTo(tester, find.text('Comment payer ?'));
     expect(find.text('Orange Money'), findsOneWidget);
     expect(find.text('+225 00 00 00 00 91'), findsOneWidget);
-    expect(find.text('Au nom de AEENCI (compte de test)'), findsWidgets);
+    expect(find.text('Au nom de AEENCI (exemple)'), findsWidgets);
 
     await scrollTo(tester, find.text('Année $previous'));
     expect(find.text('Payée'), findsWidgets);

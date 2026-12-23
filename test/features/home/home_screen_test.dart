@@ -52,7 +52,7 @@ void main() {
   ) async {
     await pumpAeenci(tester, token: MockPersona.member.token);
 
-    expect(find.text('Bonjour Membre'), findsOneWidget);
+    expect(find.text('Bonjour Ada'), findsOneWidget);
     expect(find.text('Cotisation $year'), findsOneWidget);
     expect(find.text('Payée en partie'), findsOneWidget);
     expect(
@@ -62,7 +62,10 @@ void main() {
 
     await scrollTo(tester, find.text('Assemblée mensuelle'));
     expect(find.text('BIENTÔT'), findsOneWidget);
-    expect(find.text('JOE de test'), findsOneWidget);
+    expect(
+      find.text('Journée d\'Orientation et d\'Excellence'),
+      findsOneWidget,
+    );
     // Fiche au féminin : « Tu es inscrite ».
     expect(find.textContaining('Tu es inscrite'), findsOneWidget);
     expect(
@@ -72,12 +75,15 @@ void main() {
 
     await scrollTo(tester, find.text('2 nouvelles'));
     expect(find.text('Opportunités pour toi'), findsOneWidget);
-    expect(find.text('Offre d\'emploi de test'), findsOneWidget);
+    expect(find.text('Assistant administratif'), findsOneWidget);
 
     await scrollTo(tester, find.text('Complète ton profil pro'));
-    await scrollTo(tester, find.text('Actualité de test n° 2'));
-    expect(find.text('Actualité de test n° 1'), findsOneWidget);
-    expect(find.text('Actualité de test n° 3'), findsNothing);
+    await scrollTo(tester, find.text('Retour sur l\'assemblée mensuelle'));
+    expect(
+      find.text('Les inscriptions à la JOE sont ouvertes'),
+      findsOneWidget,
+    );
+    expect(find.text('Préparer son CV : nos conseils'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -85,9 +91,9 @@ void main() {
     tester,
   ) async {
     await pumpAeenci(tester, token: MockPersona.bureau.token);
-    expect(find.text('Bonjour Bureau'), findsOneWidget);
+    expect(find.text('Bonjour Tunde'), findsOneWidget);
     expect(find.text('Ta cotisation est à jour.'), findsOneWidget);
-    await scrollTo(tester, find.text('Actualité de test n° 2'));
+    await scrollTo(tester, find.text('Retour sur l\'assemblée mensuelle'));
     expect(find.text('Complète ton profil pro'), findsNothing);
     expect(find.textContaining('Tu es inscrit'), findsOneWidget);
   });
@@ -123,7 +129,7 @@ void main() {
             failOnce: false,
           ),
         );
-    await tester.fling(find.text('Bonjour Membre'), const Offset(0, 400), 1000);
+    await tester.fling(find.text('Bonjour Ada'), const Offset(0, 400), 1000);
     await tester.pumpAndSettle();
 
     expect(
@@ -142,8 +148,11 @@ void main() {
 
   testWidgets('l\'événement mène à son détail', (tester) async {
     final container = await pumpAeenci(tester, token: MockPersona.member.token);
-    await scrollTo(tester, find.text('JOE de test'));
-    await tester.tap(find.text('JOE de test'));
+    await scrollTo(
+      tester,
+      find.text('Journée d\'Orientation et d\'Excellence'),
+    );
+    await tester.tap(find.text('Journée d\'Orientation et d\'Excellence'));
     await tester.pumpAndSettle();
     expect(
       location(container),
@@ -158,7 +167,7 @@ void main() {
       size: const Size(320, 568),
       textScale: 2,
     );
-    await scrollTo(tester, find.text('Actualité de test n° 2'));
+    await scrollTo(tester, find.text('Retour sur l\'assemblée mensuelle'));
     expect(tester.takeException(), isNull);
   });
 }

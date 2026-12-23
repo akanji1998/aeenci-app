@@ -69,7 +69,7 @@ void main() {
 
     // Connexion (comptes de démonstration, dev + mocks).
     await signInAs(tester, 'Membre');
-    expect(find.text('Bonjour Membre'), findsOneWidget);
+    expect(find.text('Bonjour Ada'), findsOneWidget);
 
     // Carte de membre : QR code tel que reçu.
     await tab(tester, 'Carte');
@@ -77,7 +77,7 @@ void main() {
 
     // Inscription à un événement.
     await tab(tester, 'Événements');
-    const title = 'Journée de l\'emploi de test';
+    const title = 'Journée de l\'emploi et de l\'entrepreneuriat';
     await scrollTo(tester, find.text(title));
     final eventCard = find.ancestor(
       of: find.text(title),
@@ -107,7 +107,7 @@ void main() {
     // Opportunité : depuis l'accueil, intérêt sans CV.
     await tab(tester, 'Accueil');
     await tapText(tester, 'Opportunités pour toi');
-    await tapText(tester, 'Offre d\'emploi de test');
+    await tapText(tester, 'Assistant administratif');
     await tapText(tester, 'Je suis intéressée');
     await tester.tap(find.text('Confirmer'));
     await tester.pumpAndSettle();

@@ -89,12 +89,12 @@ void main() {
     await openEvents(tester);
 
     expect(find.text('Événements'), findsWidgets);
-    final joe = await card(tester, 'JOE de test');
+    final joe = await card(tester, 'Journée d\'Orientation et d\'Excellence');
     // Fiche au féminin : « Inscrite ».
     expect(buttonIn(joe, 'Inscrite'), findsOneWidget);
     expect(buttonIn(joe, 'Ajouter au calendrier'), findsOneWidget);
 
-    final closed = await card(tester, 'Événement de test complet');
+    final closed = await card(tester, 'Tournoi sportif');
     final closedButton = tester.widget<AppButton>(
       find.descendant(
         of: closed,
@@ -112,13 +112,19 @@ void main() {
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Journée de l\'emploi'));
     await tester.pumpAndSettle();
-    expect(find.text('Journée de l\'emploi de test'), findsOneWidget);
-    expect(find.text('JOE de test'), findsNothing);
-    expect(find.text('Programme Impact de test'), findsNothing);
+    expect(
+      find.text('Journée de l\'emploi et de l\'entrepreneuriat'),
+      findsOneWidget,
+    );
+    expect(find.text('Journée d\'Orientation et d\'Excellence'), findsNothing);
+    expect(find.text('AEENCI Impact'), findsNothing);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Tous'));
     await tester.pumpAndSettle();
-    expect(find.text('JOE de test'), findsOneWidget);
+    expect(
+      find.text('Journée d\'Orientation et d\'Excellence'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('inscription puis annulation, visibles partout', (tester) async {
@@ -126,21 +132,33 @@ void main() {
     await openEvents(tester);
 
     // Inscription.
-    var emploi = await card(tester, 'Journée de l\'emploi de test');
+    var emploi = await card(
+      tester,
+      'Journée de l\'emploi et de l\'entrepreneuriat',
+    );
     await tester.tap(buttonIn(emploi, 'S\'inscrire'));
     await tester.pumpAndSettle();
     expect(find.text('Inscription enregistrée.'), findsOneWidget);
-    emploi = await card(tester, 'Journée de l\'emploi de test');
+    emploi = await card(
+      tester,
+      'Journée de l\'emploi et de l\'entrepreneuriat',
+    );
     expect(buttonIn(emploi, 'Inscrite'), findsOneWidget);
 
     // Mes inscriptions : la nouvelle inscription y figure.
     await openView(tester, 'Mes inscriptions');
-    expect(find.text('Journée de l\'emploi de test'), findsOneWidget);
-    expect(find.text('JOE de test'), findsOneWidget);
+    expect(
+      find.text('Journée de l\'emploi et de l\'entrepreneuriat'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Journée d\'Orientation et d\'Excellence'),
+      findsOneWidget,
+    );
 
     // Annulation, avec confirmation.
     final tile = find.ancestor(
-      of: find.text('Journée de l\'emploi de test'),
+      of: find.text('Journée de l\'emploi et de l\'entrepreneuriat'),
       matching: find.byType(Card),
     );
     await tester.tap(find.descendant(of: tile, matching: find.text('Annuler')));
@@ -148,18 +166,24 @@ void main() {
     expect(find.text('Annuler ton inscription ?'), findsOneWidget);
     await tester.tap(find.text('Garder'));
     await tester.pumpAndSettle();
-    expect(find.text('Journée de l\'emploi de test'), findsOneWidget);
+    expect(
+      find.text('Journée de l\'emploi et de l\'entrepreneuriat'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.descendant(of: tile, matching: find.text('Annuler')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Annuler l\'inscription'));
     await tester.pumpAndSettle();
     expect(find.text('Inscription annulée.'), findsOneWidget);
-    expect(find.text('Journée de l\'emploi de test'), findsNothing);
+    expect(
+      find.text('Journée de l\'emploi et de l\'entrepreneuriat'),
+      findsNothing,
+    );
 
     // Dernière inscription annulée : état vide de la maquette.
     final joeTile = find.ancestor(
-      of: find.text('JOE de test'),
+      of: find.text('Journée d\'Orientation et d\'Excellence'),
       matching: find.byType(Card),
     );
     await tester.tap(
@@ -173,7 +197,7 @@ void main() {
     // L'accueil n'affiche plus d'événement inscrit dans « Bientôt ».
     container.read(appRouterProvider).go('/accueil');
     await tester.pumpAndSettle();
-    expect(find.text('JOE de test'), findsNothing);
+    expect(find.text('Journée d\'Orientation et d\'Excellence'), findsNothing);
   });
 
   testWidgets('inscriptions fermées entre-temps : erreur 422 expliquée', (
@@ -194,7 +218,10 @@ void main() {
       ],
     );
     await openEvents(tester);
-    final emploi = await card(tester, 'Journée de l\'emploi de test');
+    final emploi = await card(
+      tester,
+      'Journée de l\'emploi et de l\'entrepreneuriat',
+    );
     await tester.tap(buttonIn(emploi, 'S\'inscrire'));
     await tester.pumpAndSettle();
     expect(
@@ -206,7 +233,10 @@ void main() {
   testWidgets('pas de réseau à l\'inscription : message clair', (tester) async {
     final container = await pumpAeenci(tester, token: MockPersona.member.token);
     await openEvents(tester);
-    final emploi = await card(tester, 'Journée de l\'emploi de test');
+    final emploi = await card(
+      tester,
+      'Journée de l\'emploi et de l\'entrepreneuriat',
+    );
     container
         .read(mockBehaviorControllerProvider.notifier)
         .set(MockBehavior.instant.copyWith(failure: MockFailure.network));
@@ -223,11 +253,14 @@ void main() {
       overrides: [deviceServicesProvider.overrideWithValue(device)],
     );
     await openEvents(tester);
-    final joe = await card(tester, 'JOE de test');
+    final joe = await card(tester, 'Journée d\'Orientation et d\'Excellence');
     await tester.tap(buttonIn(joe, 'Ajouter au calendrier'));
     await tester.pumpAndSettle();
-    expect(device.calendar.single.title, 'JOE de test');
-    expect(device.calendar.single.location, 'Lieu de test');
+    expect(
+      device.calendar.single.title,
+      'Journée d\'Orientation et d\'Excellence',
+    );
+    expect(device.calendar.single.location, 'Salle polyvalente, Abidjan');
     expect(
       device.calendar.single.end.isAfter(device.calendar.single.start),
       isTrue,
@@ -244,17 +277,19 @@ void main() {
         overrides: [deviceServicesProvider.overrideWithValue(device)],
       );
       await openEvents(tester);
-      await tester.tap(find.text('JOE de test'));
+      await tester.tap(find.text('Journée d\'Orientation et d\'Excellence'));
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Description de test de la journée d\'orientation.'),
+        find.text(
+          'Une journée pour choisir sa filière et rencontrer des aînés.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Public : Ouvert à tous'), findsOneWidget);
-      await tester.tap(find.text('Lieu de test'));
+      await tester.tap(find.text('Salle polyvalente, Abidjan'));
       await tester.pumpAndSettle();
-      expect(device.maps, ['Lieu de test']);
+      expect(device.maps, ['Salle polyvalente, Abidjan']);
     },
   );
 

@@ -44,8 +44,8 @@ class MockProfileStore {
           {
             'id': nextId(),
             'level': 'licence',
-            'school': 'Université de test',
-            'field_of_study': 'Filière de test',
+            'school': 'Université Exemple',
+            'field_of_study': 'Informatique de gestion',
             'diploma': null,
             'start_year': 2023,
             'end_year': null,
@@ -53,8 +53,8 @@ class MockProfileStore {
           {
             'id': nextId(),
             'level': 'terminale',
-            'school': 'Lycée de test',
-            'field_of_study': 'Série de test',
+            'school': 'Lycée Exemple',
+            'field_of_study': 'Série D',
             'diploma': 'Baccalauréat',
             'start_year': 2020,
             'end_year': 2023,

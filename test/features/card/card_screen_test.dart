@@ -61,7 +61,7 @@ void main() {
 
     expect(find.text('Ma carte'), findsOneWidget);
     expect(find.text('Disponible hors connexion'), findsOneWidget);
-    expect(find.text('Membre TEST'), findsOneWidget);
+    expect(find.text('Ada EXEMPLE'), findsOneWidget);
     // Fiche au féminin : « Membre active ».
     expect(find.text('Membre active'), findsOneWidget);
     expect(find.text('Élève ou étudiant'), findsOneWidget);

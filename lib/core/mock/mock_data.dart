@@ -65,8 +65,8 @@ extension MockPersonaData on MockPersona {
     MockPersona.member => {
       'id': memberId,
       'member_number': 'TEST-0001',
-      'last_name': 'TEST',
-      'first_names': 'Membre',
+      'last_name': 'EXEMPLE',
+      'first_names': 'Ada',
       'gender': 'female',
       'birth_date': '2004-05-17',
       'birth_place': 'Ville Test',
@@ -119,8 +119,8 @@ extension MockPersonaData on MockPersona {
     MockPersona.bureau => {
       'id': memberId,
       'member_number': 'TEST-0003',
-      'last_name': 'TEST',
-      'first_names': 'Bureau',
+      'last_name': 'EXEMPLE',
+      'first_names': 'Tunde',
       'gender': 'male',
       'birth_date': '1999-11-30',
       'birth_place': 'Ville Test',
@@ -194,7 +194,7 @@ abstract final class MockInvitations {
 
   /// Tout autre jeton : 404.
   static const Map<String, Object?> validJson = {
-    'first_names': 'Membre',
+    'first_names': 'Ada',
     'expires_at': '2030-01-01T00:00:00+00:00',
   };
 }
@@ -219,12 +219,12 @@ const mockContactJson = <String, Object?>{
     {
       'operator': 'orange_money',
       'number': '+225 00 00 00 00 91',
-      'account_name': 'AEENCI (compte de test)',
+      'account_name': 'AEENCI (exemple)',
     },
     {
       'operator': 'wave',
       'number': '+225 00 00 00 00 92',
-      'account_name': 'AEENCI (compte de test)',
+      'account_name': 'AEENCI (exemple)',
     },
   ],
   'social_links': <Object?>[],

@@ -37,13 +37,16 @@ void main() {
     await tester.tap(find.text('Toutes les actualités'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Actualité de test n° 1'), findsOneWidget);
-    expect(find.text('Actualité de test n° 4'), findsNothing);
+    expect(
+      find.text('Les inscriptions à la JOE sont ouvertes'),
+      findsOneWidget,
+    );
+    expect(find.text('Collecte de manuels scolaires'), findsNothing);
     await scrollTo(tester, find.text('Voir les actualités précédentes'));
     await tester.tap(find.text('Voir les actualités précédentes'));
     await tester.pumpAndSettle();
-    await scrollTo(tester, find.text('Actualité de test n° 4'));
-    await tester.tap(find.text('Actualité de test n° 4'));
+    await scrollTo(tester, find.text('Collecte de manuels scolaires'));
+    await tester.tap(find.text('Collecte de manuels scolaires'));
     await tester.pumpAndSettle();
     expect(find.byType(MarkdownBody), findsOneWidget);
     expect(find.textContaining('Publiée le'), findsOneWidget);

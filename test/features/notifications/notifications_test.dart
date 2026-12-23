@@ -271,7 +271,7 @@ void main() {
     // Déconnecté : connexion d'abord, puis l'article demandé.
     await signInAs(tester, 'Membre');
     expect(location(container), '/actualites/actualite-test-2');
-    expect(find.text('Actualité de test n° 2'), findsOneWidget);
+    expect(find.text('Retour sur l\'assemblée mensuelle'), findsOneWidget);
   });
 
   testWidgets('centre à 200 % sur un petit écran', (tester) async {

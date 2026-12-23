@@ -116,7 +116,7 @@ void main() {
 
     await camera.show(tester, await card(MockPersona.member));
     expect(find.text('Présence enregistrée'), findsOneWidget);
-    expect(find.textContaining('Membre TEST'), findsOneWidget);
+    expect(find.textContaining('Ada EXEMPLE'), findsOneWidget);
     expect(find.text('4 présences enregistrées'), findsOneWidget);
     expect(find.byIcon(LucideIcons.check), findsOneWidget);
 

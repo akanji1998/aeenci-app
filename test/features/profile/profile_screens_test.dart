@@ -108,7 +108,7 @@ Future<void> tapButton(WidgetTester tester, String label) async {
 void main() {
   testWidgets('profil : en-tête, rubriques, compte', (tester) async {
     await pumpProfile(tester);
-    expect(find.text('Membre TEST'), findsOneWidget);
+    expect(find.text('Ada EXEMPLE'), findsOneWidget);
     expect(find.textContaining('TEST-0001 · '), findsOneWidget);
     expect(find.text('Vitrine de talents'), findsOneWidget);
     expect(find.text('2 formations'), findsOneWidget);
@@ -203,7 +203,7 @@ void main() {
     await pumpProfile(tester, picker: picker);
     await open(tester, 'Ma fiche');
 
-    expect(find.text('TEST Membre'), findsOneWidget);
+    expect(find.text('EXEMPLE Ada'), findsOneWidget);
     expect(find.textContaining('secrétaire général'), findsOneWidget);
 
     await tapButton(tester, 'Modifier');
@@ -246,8 +246,8 @@ void main() {
   ) async {
     await pumpProfile(tester);
     await open(tester, 'Parcours scolaire');
-    expect(find.text('Université de test'), findsOneWidget);
-    expect(find.text('Lycée de test'), findsOneWidget);
+    expect(find.text('Université Exemple'), findsOneWidget);
+    expect(find.text('Lycée Exemple'), findsOneWidget);
 
     await tapButton(tester, 'Ajouter une formation');
     await tester.tap(
@@ -276,18 +276,18 @@ void main() {
     expect(find.text('Modifications enregistrées ✓'), findsOneWidget);
 
     // Suppression, après confirmation.
-    await tester.tap(find.text('Lycée de test'));
+    await tester.tap(find.text('Lycée Exemple'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Supprimer la formation').last);
     await tester.tap(find.text('Supprimer la formation').last);
     await tester.pumpAndSettle();
     expect(
-      find.text('Supprimer « Lycée de test » de ton parcours ?'),
+      find.text('Supprimer « Lycée Exemple » de ton parcours ?'),
       findsOneWidget,
     );
     await tester.tap(find.text('Supprimer'));
     await tester.pumpAndSettle();
-    expect(find.text('Lycée de test'), findsNothing);
+    expect(find.text('Lycée Exemple'), findsNothing);
   });
 
   testWidgets('profil pro : en bref, compétences, LinkedIn, taux', (

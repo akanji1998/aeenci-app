@@ -130,7 +130,7 @@ void main() {
     testWidgets('invitation valide → mot de passe → accueil', (tester) async {
       final container = await pumpAeenci(tester);
       await open(tester, container, link(MockInvitations.valid));
-      expect(find.text('Bonjour Membre'), findsOneWidget);
+      expect(find.text('Bonjour Ada'), findsOneWidget);
 
       await enterField(tester, 'Nouveau mot de passe', 'motdepasse-neuf');
       await enterField(tester, 'Confirme le mot de passe', 'autre-chose');

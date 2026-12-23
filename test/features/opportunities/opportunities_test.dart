@@ -70,7 +70,7 @@ void main() {
     await scrollTo(tester, find.text('Voir les offres précédentes'));
     await tester.tap(find.text('Voir les offres précédentes'));
     await tester.pumpAndSettle();
-    await scrollTo(tester, find.text('Formation de test'));
+    await scrollTo(tester, find.text('Formation en bureautique'));
     expect(find.textContaining('Profil › Notifications'), findsOneWidget);
   });
 
@@ -84,13 +84,13 @@ void main() {
       overrides: [deviceServicesProvider.overrideWithValue(device)],
     );
     await go(container, tester, '/opportunites');
-    await tester.tap(find.text('Offre d\'emploi de test'));
+    await tester.tap(find.text('Assistant administratif'));
     await tester.pumpAndSettle();
 
     expect(find.text('Pourquoi tu la reçois'), findsOneWidget);
     expect(
       find.text(
-        'Ton domaine (Domaine de test) et ta ville (Abidjan) correspondent '
+        'Ton domaine (Administration) et ta ville (Abidjan) correspondent '
         'au profil recherché.',
       ),
       findsOneWidget,
@@ -117,7 +117,7 @@ void main() {
     await go(container, tester, '/opportunites/39');
     expect(
       find.text(
-        'Tes compétences (Compétence de test) et ta catégorie (Élève ou '
+        'Tes compétences (Rédaction) et ta catégorie (Élève ou '
         'étudiant) correspondent au profil recherché.',
       ),
       findsOneWidget,

@@ -84,7 +84,7 @@ class MockAttendanceRepository implements AttendanceRepository {
       AttendanceMeeting(
         id: 12,
         date: DateTime(now.year, now.month, now.day),
-        location: 'Lieu de l\'assemblée (test)',
+        location: 'Salle de réunion, Abidjan',
         scannedCount: recorded[12]!.length,
       ),
     ];
