@@ -12,38 +12,55 @@
 
 - Les pages d'Apple ne donnent pas toutes la même taille d'iPhone exigée : suivre celle qu'affiche App Store Connect. Le simulateur iPhone 17 Pro Max produit du 1320 × 2868.
 - Les téléphones récents sont plus allongés que 9:16 : pour Google Play, poser la capture sur un fond aux couleurs de la charte, au format 1080 × 1920.
-- L'icône vient de `assets/branding/`. L'image de présentation reste à créer : logo historique sur plaque blanche, fond `green`, « Knowledge is Power ».
 
-## Les captures, dans l'ordre
+## Images prêtes
 
-| # | Écran | Compte de démonstration | Légende |
+Faites le 23 décembre 2026, avec les données de démonstration.
+
+- `captures/app-store/` : six captures JPEG de 1320 × 2868, à envoyer telles quelles.
+- `captures/google-play/` : les six mêmes au format 1080 × 1920, avec leur légende et sans la barre d'état de l'iPhone ; `presentation.jpg` (1024 × 500) ; `icone.png` (512 × 512).
+
+| # | Fichier | Compte de démonstration | Légende |
 | --- | --- | --- | --- |
-| 1 | Carte de membre | Membre | Ta carte de membre, même sans connexion |
-| 2 | Accueil | Membre | Tout l'essentiel d'un coup d'œil |
-| 3 | Événements | Membre | Inscris-toi en un geste |
-| 4 | Cotisations | Membre | Tes cotisations et tes reçus |
-| 5 | Détail d'une opportunité | Membre | Des opportunités selon ton profil |
-| 6 | Profil pro | Membre | Ton parcours et tes compétences |
-| 7 | Scan des présences | Bureau | Pour le bureau : les présences en un scan |
+| 1 | `1-carte` | Membre | Ta carte de membre, même sans connexion |
+| 2 | `2-accueil` | Membre | Tout l'essentiel d'un coup d'œil |
+| 3 | `3-evenements` | Membre | Inscris-toi en un geste |
+| 4 | `4-cotisations` | Membre | Tes cotisations et tes reçus |
+| 5 | `5-opportunites` | Membre | Des opportunités selon ton profil |
+| 6 | `6-profil-pro` | Bureau | Ton parcours et tes compétences |
+
+**Facultatif, à faire sur un vrai téléphone** : le scan des présences (compte Bureau), « Pour le bureau : les présences en un scan ». Le simulateur n'a pas de caméra. Ne viser que la carte factice.
 
 ## Règles
 
 - Thème clair ; une capture sombre en plus est possible.
 - Données factices seulement : aucun vrai nom, téléphone, e-mail ou matricule.
-- Les données de démonstration portent des mentions « test ». Avant les captures, prévoir des libellés factices plus naturels (« Journée d'intégration », « Assemblée mensuelle ») sans inventer d'événement réel.
 - Le QR code des captures vient des mocks, signés par une clé de test : il ne vaut rien sur le vrai serveur.
-- Pour la capture 7, utiliser un vrai téléphone, la caméra du simulateur n'affichant rien. Ne viser que la carte factice.
-- Heure 9:41 et barre d'état propre sur le simulateur :
 
-```bash
-xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3
-```
+## Refaire les images
 
-Prendre la capture :
+1. Installer l'application en saveur `dev` avec `USE_MOCKS=true` sur le simulateur iPhone 17 Pro Max, et l'ouvrir **depuis l'écran d'accueil** : lancée autrement, elle peut afficher le nom de l'application précédente en haut à gauche.
+2. Régler la barre d'état :
 
-```bash
-xcrun simctl io booted screenshot capture-1.png
-```
+   ```bash
+   xcrun simctl status_bar booted override --time 9:41 --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
+   ```
+
+3. Prendre chaque capture, puis la convertir en JPEG (l'App Store refuse la transparence) :
+
+   ```bash
+   xcrun simctl io booted screenshot 1-carte.png
+   ```
+
+   ```bash
+   sips -s format jpeg -s formatOptions 95 1-carte.png --out docs/publication/captures/app-store/1-carte.jpg
+   ```
+
+4. Composer les images Google Play, puis convertir de même les PNG produits dans `captures/google-play/` :
+
+   ```bash
+   flutter test tool/brand/render_store_assets_test.dart
+   ```
 
 ## Sources
 
